@@ -4,7 +4,7 @@
 
 **Blocked by:** 24-admin-server-actions, 26-admin-multi-image-uploader
 
-**Status:** ready-for-agent
+**Status:** done (commit `d709948`, Manual Test Milestone verified: `slipper-form.test.tsx` 5/5 & `npm run build` passed)
 
 **Files:**
 - Create: `src/components/admin/slipper-form.tsx`, `src/app/admin/slippers/new/page.tsx`, `src/app/admin/slippers/[id]/page.tsx`
