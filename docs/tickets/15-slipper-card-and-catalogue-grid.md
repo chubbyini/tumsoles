@@ -4,7 +4,7 @@
 
 **Blocked by:** 14-bag-provider-header-and-trust-strip
 
-**Status:** ready-for-agent
+**Status:** done (commit `f75b758`, Manual Test Milestone verified: `npm run build` & `catalogue-grid.test.tsx` 6/6 passed, zero prices)
 
 **Files:**
 - Create: `src/components/storefront/slipper-card.tsx`, `src/components/storefront/catalogue-grid.tsx`
