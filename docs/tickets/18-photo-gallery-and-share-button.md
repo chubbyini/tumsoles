@@ -4,7 +4,7 @@
 
 **Blocked by:** 14-bag-provider-header-and-trust-strip
 
-**Status:** ready-for-agent
+**Status:** done (commit `f239fa8`, Manual Test Milestone verified: `photo-gallery-share.test.tsx` & `npm run build` passed)
 
 **Files:**
 - Create: `src/components/storefront/photo-gallery.tsx`, `src/components/storefront/share-button.tsx`
