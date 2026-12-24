@@ -56,7 +56,7 @@ const TEST_SLIPPERS: Slipper[] = [
     name: "Moremi Mule",
     slug: "moremi-mule",
     section: "female",
-    description: "Minimalist campus mule.",
+    description: "Minimalist leather mule.",
     highlights: ["Soft suede footbed"],
     isAvailable: true,
     featured: true,
@@ -70,7 +70,7 @@ const TEST_SLIPPERS: Slipper[] = [
 const TEST_SETTINGS: StoreSettings = {
   brandName: "Tumssoles",
   whatsappNumber: "2348000000000",
-  campusTrustLine: "Handcrafted in Lagos • Made to Order",
+  campusTrustLine: "Handcrafted in Lagos · UNILAG on-campus & Lagos delivery",
   whatsappGreeting: "Hello Tumssoles!",
 };
 
@@ -82,7 +82,7 @@ describe("Storefront Home Page (/)", () => {
     mockGetStoreSettings.mockResolvedValue(TEST_SETTINGS);
   });
 
-  it("renders editorial hero, Male & Female section cards, Couple Set callout, and zero prices", async () => {
+  it("renders chill editorial hero, direct WhatsApp CTA, Male & Female cards, Couple Set div, FAQ, and zero prices", async () => {
     const ui = await HomePage({ searchParams: Promise.resolve({}) });
     const { container } = render(ui);
 
@@ -90,34 +90,42 @@ describe("Storefront Home Page (/)", () => {
     expect(mockGetAllColours).toHaveBeenCalledTimes(1);
     expect(mockGetStoreSettings).toHaveBeenCalledTimes(1);
 
-    // Editorial hero trust & WhatsApp guidance
-    expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
+    // Editorial hero trust & direct WhatsApp CTA
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      /handcrafted lagos leather, made for everyday ease/i
+    );
     expect(
       screen.getByText(TEST_SETTINGS.campusTrustLine)
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(/confirm price & pay directly on whatsapp/i)
-    ).toBeInTheDocument();
+
+    const directWhatsAppLink = screen.getByRole("link", {
+      name: /whatsapp a custom design/i,
+    });
+    expect(directWhatsAppLink.getAttribute("href")).toMatch(
+      /^https:\/\/wa\.me\/2348000000000\?text=/
+    );
 
     // Male & Female section jump cards
     const sectionRegion = screen.getByRole("region", {
       name: /shop by section/i,
     });
-    const maleLink = within(sectionRegion).getByRole("link", {
-      name: /explore male/i,
-    });
-    expect(maleLink).toHaveAttribute("href", "/male");
-
-    const femaleLink = within(sectionRegion).getByRole("link", {
-      name: /explore female/i,
-    });
-    expect(femaleLink).toHaveAttribute("href", "/female");
-
-    // Couple Set spotlight callout
     expect(
-      screen.getByRole("heading", { name: /couple set/i })
+      within(sectionRegion).getByRole("link", { name: /explore male/i })
+    ).toHaveAttribute("href", "/male");
+    expect(
+      within(sectionRegion).getByRole("link", { name: /explore female/i })
+    ).toHaveAttribute("href", "/female");
+
+    // Couple Set spotlight callout & FAQ
+    expect(
+      screen.getByRole("heading", { name: /make it a couple set/i })
     ).toBeInTheDocument();
-    expect(screen.getByText(/matching colour/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /questions, answered/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/UNILAG on-campus delivery/i)
+    ).toBeInTheDocument();
 
     // Catalogue section with Section tabs & Slipper cards
     const catalogueSection = container.querySelector("#catalogue");
@@ -128,10 +136,11 @@ describe("Storefront Home Page (/)", () => {
     expect(screen.getByText("Akoka Slide")).toBeInTheDocument();
     expect(screen.getByText("Moremi Mule")).toBeInTheDocument();
 
-    // Strictly zero prices or currency symbols, and no overt student/campus copy
+    // Strictly zero prices, zero /admin links, and zero student-pandering copy
     expect(container.textContent).not.toMatch(/[₦$€£]|NGN/i);
+    expect(container.querySelector('a[href*="/admin"]')).toBeNull();
     expect(container.textContent).not.toMatch(
-      /UNILAG|campus|hostel|lecture|link-up/i
+      /campus walks|hostel|lecture|link-up/i
     );
   });
 

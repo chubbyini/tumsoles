@@ -17,7 +17,7 @@ values (
   1,
   'Tumssoles',
   '2348000000000',
-  'Handcrafted in Lagos • Made to Order',
+  'Handcrafted in Lagos · UNILAG on-campus & Lagos delivery',
   'Hello Tumssoles!'
 )
 on conflict (id) do nothing;

@@ -36,7 +36,7 @@ export function TrustStrip({ campusTrustLine }: TrustStripProps) {
             className="h-3.5 w-3.5 shrink-0 text-[#1E6B47]"
             aria-hidden="true"
           />
-          <span>Confirm price &amp; pay directly on WhatsApp</span>
+          <span>Confirm price &amp; custom pairs on WhatsApp</span>
         </span>
       </div>
     </div>

@@ -185,7 +185,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
             required
             value={campusTrustLine}
             onChange={(event) => setCampusTrustLine(event.target.value)}
-            placeholder="Handcrafted in Lagos • Made to Order"
+            placeholder="Handcrafted in Lagos · UNILAG on-campus & Lagos delivery"
             className="mt-1.5 w-full rounded-xl border border-[#E5DDD2] bg-white px-3.5 py-2.5 text-sm text-[#1F1915] focus:border-[#8C5A3C] focus:outline-none"
           />
         </div>

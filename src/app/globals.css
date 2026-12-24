@@ -31,3 +31,7 @@ body {
   color: var(--espresso);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }
+
+details > summary::-webkit-details-marker {
+  display: none;
+}

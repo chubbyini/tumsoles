@@ -146,7 +146,7 @@ describe("catalogue-repository (demo fallback)", () => {
     expect(settings).toEqual({
       brandName: "Tumssoles",
       whatsappNumber: "2348000000000",
-      campusTrustLine: "Handcrafted in Lagos • Made to Order",
+      campusTrustLine: "Handcrafted in Lagos · UNILAG on-campus & Lagos delivery",
       whatsappGreeting: "Hello Tumssoles!",
     });
   });

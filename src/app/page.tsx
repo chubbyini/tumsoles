@@ -1,6 +1,7 @@
-import { ArrowRight, MessageCircle, Sparkles } from "lucide-react";
+import { ArrowRight, MessageCircle, Plus, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { CatalogueGrid } from "@/components/storefront/catalogue-grid";
+import { buildDirectWhatsAppUrl } from "@/domain/whatsapp";
 import {
   getAllColours,
   getPublicCatalogue,
@@ -13,9 +14,38 @@ interface HomePageProps {
   }>;
 }
 
+const FAQ_ITEMS = [
+  {
+    question: "How much is a pair?",
+    answer:
+      "We confirm prices directly on WhatsApp once you pick your Slipper, leather Colour, and EU size — or share a custom design you have in mind.",
+  },
+  {
+    question: "Can I order a custom design I already have in mind?",
+    answer:
+      "Yes. Tap WhatsApp a Custom Design above to chat with us directly without adding items to the Bag. Send a reference photo along with your preferred Colour and EU size.",
+  },
+  {
+    question: "Do you deliver on UNILAG campus and across Lagos?",
+    answer:
+      "Yes. We offer UNILAG on-campus delivery, doorstep delivery across Lagos, and courier dispatch nationwide.",
+  },
+  {
+    question: "How do I know my size?",
+    answer:
+      "All styles follow standard EU sizing from 37 to 46. If you are between sizes or prefer a wider fit, let us know on WhatsApp and we will guide you before crafting.",
+  },
+  {
+    question: "How do I pay?",
+    answer:
+      "After we confirm availability and your price on WhatsApp, we share our transfer details so you can pay directly before crafting and dispatch.",
+  },
+] as const;
+
 /**
  * Storefront Home Page (`/`) — warm minimalist Lagos luxury editorial layout
- * with Male/Female quick jumps, Couple Set spotlight, and the interactive Slipper catalogue.
+ * with Male/Female quick jumps, Couple Set spotlight, interactive Slipper catalogue,
+ * direct WhatsApp custom-design CTA, and mobile-first FAQ.
  */
 export default async function HomePage({ searchParams }: HomePageProps) {
   const [resolvedSearchParams, slippers, colours, settings] = await Promise.all(
@@ -35,6 +65,8 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         ? rawColour[0]
         : undefined;
 
+  const directWhatsAppHref = buildDirectWhatsAppUrl(settings);
+
   const featuredCoupleSlipper = slippers.find((slipper) => slipper.featured);
   const coupleSetHref = featuredCoupleSlipper
     ? `/slipper/${featuredCoupleSlipper.slug}`
@@ -43,7 +75,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-4 py-6 sm:gap-12 sm:px-6 sm:py-10">
       {/* Editorial Hero */}
-      <section className="relative overflow-hidden rounded-3xl border border-[#E5DDD2] bg-[#F3ECE2] px-5 py-8 sm:px-10 sm:py-12">
+      <section className="relative overflow-hidden rounded-3xl border border-[#E5DDD2] bg-[#F3ECE2] px-5 py-7 sm:px-10 sm:py-11">
         <div className="max-w-2xl space-y-4 sm:space-y-5">
           <p className="inline-flex items-center gap-2 rounded-full border border-[#E5DDD2] bg-[#FAF7F2] px-3 py-1 text-[11px] font-medium tracking-wide text-[#8C5A3C] sm:text-xs">
             <span>{settings.campusTrustLine}</span>
@@ -54,27 +86,31 @@ export default async function HomePage({ searchParams }: HomePageProps) {
           </h1>
 
           <p className="max-w-xl text-sm leading-relaxed text-[#6B5B50] sm:text-base">
-            Clean, enduring silhouettes sculpted for effortless daily wear.
-            Pick your Slipper, pair a Couple Set, and{" "}
-            <span className="font-medium text-[#1F1915]">
-              Confirm price &amp; pay directly on WhatsApp
-            </span>
-            .
+            Clean, enduring silhouettes with UNILAG on-campus &amp; Lagos
+            delivery. Browse the collection, pair a Couple Set, or message us
+            directly if you have a design in mind.
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
             <a
               href="#catalogue"
-              className="inline-flex items-center gap-2 rounded-full bg-[#1F1915] px-5 py-2.5 text-xs font-medium text-[#FAF7F2] transition-colors hover:bg-[#8C5A3C] sm:text-sm"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#1F1915] px-5 py-2.5 text-xs font-medium text-[#FAF7F2] transition-colors hover:bg-[#8C5A3C] sm:text-sm"
             >
               <span>Browse Collection</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
 
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E6B47] sm:text-sm">
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              <span>Direct WhatsApp Inquiry</span>
-            </span>
+            {directWhatsAppHref && (
+              <a
+                href={directWhatsAppHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#1E6B47]/35 bg-[#FAF7F2] px-4 py-2.5 text-xs font-medium text-[#1E6B47] transition-colors hover:bg-[#1E6B47] hover:text-[#FAF7F2] sm:text-sm"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>WhatsApp a Custom Design</span>
+              </a>
+            )}
           </div>
         </div>
       </section>
@@ -138,18 +174,18 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             <span>Couple Set Pairing</span>
           </div>
           <h2 className="font-display text-2xl font-semibold text-[#1F1915] sm:text-3xl">
-            Build a Couple Set in a matching Colour
+            Make it a couple set
           </h2>
           <p className="max-w-xl text-xs leading-relaxed text-[#6B5B50] sm:text-sm">
-            Pair two different Slippers — typically one Male and one Female
-            style — in the same warm leather Colour, each in your own Size, and
-            send them together in one Bag.
+            Pick two different Slippers in a matching leather Colour, each in
+            your own size, and send them together in one order. Lovely for
+            anniversaries and gifts.
           </p>
         </div>
 
         <Link
           href={coupleSetHref}
-          className="mt-4 inline-flex shrink-0 items-center gap-2 rounded-full border border-[#8C5A3C] bg-[#FAF7F2] px-5 py-2.5 text-xs font-medium text-[#8C5A3C] transition-colors hover:bg-[#8C5A3C] hover:text-[#FAF7F2] sm:mt-0 sm:text-sm"
+          className="mt-4 inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-[#8C5A3C] bg-[#FAF7F2] px-5 py-2.5 text-xs font-medium text-[#8C5A3C] transition-colors hover:bg-[#8C5A3C] hover:text-[#FAF7F2] sm:mt-0 sm:text-sm"
         >
           <span>Pair a Couple Set</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -174,6 +210,30 @@ export default async function HomePage({ searchParams }: HomePageProps) {
           activeColourId={activeColourId}
         />
       </div>
+
+      {/* Mobile-First FAQ */}
+      <section className="rounded-2xl border border-[#E5DDD2] bg-[#FAF7F2] p-5 sm:p-7">
+        <h2 className="font-display text-2xl font-semibold text-[#1F1915] sm:text-3xl">
+          Questions, answered
+        </h2>
+
+        <div className="mt-4 divide-y divide-[#E5DDD2] border-t border-[#E5DDD2]">
+          {FAQ_ITEMS.map((item) => (
+            <details key={item.question} className="group py-3.5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-sm font-medium text-[#1F1915] sm:text-base">
+                <span>{item.question}</span>
+                <Plus
+                  className="h-4 w-4 shrink-0 text-[#8C5A3C] transition-transform duration-200 group-open:rotate-45"
+                  aria-hidden="true"
+                />
+              </summary>
+              <p className="mt-2 pr-6 text-xs leading-relaxed text-[#6B5B50] sm:text-sm">
+                {item.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

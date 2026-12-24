@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import type { CoupleSetBagItem, SingleBagItem, StoreSettings } from "@/domain/types";
-import { buildWhatsAppUrl, formatWhatsAppMessage } from "@/domain/whatsapp";
+import {
+  buildDirectWhatsAppUrl,
+  buildWhatsAppUrl,
+  formatWhatsAppMessage,
+} from "@/domain/whatsapp";
 
 type WhatsAppSettings = Pick<StoreSettings, "brandName" | "whatsappGreeting">;
 
@@ -191,5 +195,33 @@ describe("buildWhatsAppUrl", () => {
     expect(() => buildWhatsAppUrl("abc", "Hello")).toThrow();
     expect(() => buildWhatsAppUrl("", "Hello")).toThrow();
     expect(() => buildWhatsAppUrl("123", "Hello")).toThrow();
+  });
+});
+
+describe("buildDirectWhatsAppUrl", () => {
+  it("builds a direct custom-design WhatsApp URL without requiring a Bag", () => {
+    const url = buildDirectWhatsAppUrl({
+      brandName: "Tumssoles",
+      whatsappNumber: "08031234567",
+      whatsappGreeting: "Hello Tumssoles!",
+    });
+
+    expect(url).not.toBeNull();
+    const parsed = new URL(url!);
+    expect(parsed.origin).toBe("https://wa.me");
+    expect(parsed.pathname).toBe("/2348031234567");
+    expect(parsed.searchParams.get("text")).toBe(
+      "Hello Tumssoles! I have a slipper design in mind and would love to inquire about making a pair."
+    );
+  });
+
+  it("returns null when whatsappNumber is invalid", () => {
+    expect(
+      buildDirectWhatsAppUrl({
+        brandName: "Tumssoles",
+        whatsappNumber: "invalid",
+        whatsappGreeting: "Hello!",
+      })
+    ).toBeNull();
   });
 });

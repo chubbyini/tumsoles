@@ -59,3 +59,28 @@ export function buildWhatsAppUrl(whatsappNumber: string, message: string): strin
 
   return `https://wa.me/${normalized}?text=${encodeURIComponent(message)}`;
 }
+
+/**
+ * Builds a direct-to-WhatsApp inquiry URL for shoppers who already have a
+ * custom design in mind and want to chat without building a Bag first.
+ * Returns null if `whatsappNumber` cannot be normalized.
+ */
+export function buildDirectWhatsAppUrl(
+  settings: Pick<
+    StoreSettings,
+    "brandName" | "whatsappNumber" | "whatsappGreeting"
+  >,
+  customPrompt = "I have a slipper design in mind and would love to inquire about making a pair."
+): string | null {
+  const normalized = normalizeWhatsAppNumber(settings.whatsappNumber);
+  if (!normalized) {
+    return null;
+  }
+
+  const brandName = settings.brandName.trim() || "Tumssoles";
+  const greeting = settings.whatsappGreeting.trim() || `Hello ${brandName}!`;
+  const prompt = customPrompt.trim();
+  const message = prompt ? `${greeting} ${prompt}` : greeting;
+
+  return buildWhatsAppUrl(normalized, message);
+}

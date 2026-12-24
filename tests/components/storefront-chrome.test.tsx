@@ -68,12 +68,12 @@ describe("Storefront chrome (SiteHeader, TrustStrip, SiteFooter)", () => {
   });
 
   it("renders TrustStrip with campusTrustLine and WhatsApp reassurance without prices", () => {
-    const trustLine = "Handcrafted in Lagos • UNILAG Campus & Hostel Delivery";
+    const trustLine = "Handcrafted in Lagos · UNILAG on-campus & Lagos delivery";
     const { container } = render(<TrustStrip campusTrustLine={trustLine} />);
 
     expect(screen.getByText(trustLine)).toBeInTheDocument();
     expect(
-      screen.getByText(/Confirm price & pay directly on WhatsApp/i)
+      screen.getByText(/Confirm price & custom pairs on WhatsApp/i)
     ).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/[₦$£€]|NGN/i);
   });
