@@ -4,7 +4,7 @@
 
 **Blocked by:** 04-domain-types
 
-**Status:** ready-for-agent
+**Status:** done (commit `9ff5d47`, Manual Test Milestone verified: `bag.test.ts` 9/9 passed, corrupt JSON fallback verified)
 
 **Files:**
 - Create: `src/domain/bag.ts`, `tests/domain/bag.test.ts`
