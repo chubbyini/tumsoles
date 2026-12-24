@@ -17,7 +17,7 @@ Each ticket is a self-contained vertical or foundational slice with TDD acceptan
 | 11 | [Supabase Seed SQL & Setup Docs](./11-supabase-seed-and-setup-docs.md) | 10 | done (`bda7e39`) | `.env.example` clean & `README.md` covers Supabase/admin/Vercel setup |
 | 12 | [Supabase Clients & Admin Route Guard](./12-supabase-clients-and-admin-guard.md) | 10 | done (`65bb4ad`) | `npm run build` passes & `/admin` redirects unauthenticated requests |
 | 13 | [Catalogue Repository & Demo Fallback](./13-catalogue-repository-and-demo-fallback.md) | 03, 05, 12 | done (`151df64`) | `catalogue-repository.test.ts` passes section & slug queries in demo mode |
-| 14 | [Bag Provider, Header, Trust Strip & Footer](./14-bag-provider-header-and-trust-strip.md) | 07, 13 | ready-for-agent | `npm run build` & `390x844` header/trust/bag badge layout verified |
+| 14 | [Bag Provider, Header, Trust Strip & Footer](./14-bag-provider-header-and-trust-strip.md) | 07, 13 | done (`9813637`) | `npm run build` & `390x844` header/trust/bag badge layout verified |
 | 15 | [Slipper Card & Catalogue Grid](./15-slipper-card-and-catalogue-grid.md) | 14 | ready-for-agent | `npm run build` & 2-col mobile grid with zero prices & colour chips |
 | 16 | [Storefront Home Page](./16-storefront-home-page.md) | 15 | ready-for-agent | `http://localhost:3000` at `390x844` shows hero, sections & Couple Set CTA |
 | 17 | [Male & Female Section Pages](./17-male-and-female-section-pages.md) | 15 | ready-for-agent | `/male` & `/female` filter Unisex + `?colour=` cleanly |

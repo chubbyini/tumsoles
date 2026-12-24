@@ -4,7 +4,7 @@
 
 **Blocked by:** 07-bag-reducer-and-storage-codec, 13-catalogue-repository-and-demo-fallback
 
-**Status:** ready-for-agent
+**Status:** done (commit `9813637`, Manual Test Milestone verified: `npm run build` & `102/102` tests passed, `/admin` chrome exclusion verified)
 
 **Files:**
 - Create: `src/components/bag/bag-provider.tsx`, `src/components/storefront/site-header.tsx`, `src/components/storefront/trust-strip.tsx`, `src/components/storefront/site-footer.tsx`
