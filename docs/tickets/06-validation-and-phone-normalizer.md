@@ -4,7 +4,7 @@
 
 **Blocked by:** 04-domain-types
 
-**Status:** ready-for-agent
+**Status:** done (commit `0939806`, Manual Test Milestone verified: `validation.test.ts` 15/15 passed, strict zero-price schemas verified)
 
 **Files:**
 - Create: `src/domain/validation.ts`, `tests/domain/validation.test.ts`
