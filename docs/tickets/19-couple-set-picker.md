@@ -4,7 +4,7 @@
 
 **Blocked by:** 05-couple-set-matcher, 14-bag-provider-header-and-trust-strip
 
-**Status:** ready-for-agent
+**Status:** done (commit `a19120a`, Manual Test Milestone verified: `couple-set-picker.test.tsx` 4/4 & `npm run build` passed)
 
 **Files:**
 - Create: `src/components/storefront/couple-set-picker.tsx`

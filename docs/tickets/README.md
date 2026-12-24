@@ -22,7 +22,7 @@ Each ticket is a self-contained vertical or foundational slice with TDD acceptan
 | 16 | [Storefront Home Page](./16-storefront-home-page.md) | 15 | done (`b07e465`) | `http://localhost:3000` at `390x844` shows hero, sections & Couple Set CTA |
 | 17 | [Male & Female Section Pages](./17-male-and-female-section-pages.md) | 15 | done (`40ca9c3`) | `/male` & `/female` filter Unisex + `?colour=` cleanly |
 | 18 | [Swipeable Photo Gallery & Share Button](./18-photo-gallery-and-share-button.md) | 14 | done (`f239fa8`) | Gallery scroll-snap, lightbox zoom & Share fallback compile cleanly |
-| 19 | [Couple Set Partner Picker](./19-couple-set-picker.md) | 05, 14 | ready-for-agent | Partner 2 surfaces matching-colour opposite-section styles + fallback |
+| 19 | [Couple Set Partner Picker](./19-couple-set-picker.md) | 05, 14 | done (`a19120a`) | Partner 2 surfaces matching-colour opposite-section styles + fallback |
 | 20 | [Slipper Detail Page & Configurator](./20-slipper-detail-page-and-configurator.md) | 18, 19 | ready-for-agent | `slipper-configurator.test.tsx` passes Single, Couple Set & Out-of-Stock |
 | 21 | [Inquiries API Route](./21-inquiries-api-route.md) | 06, 13 | ready-for-agent | `inquiries.test.ts` passes 200/201 valid & 400 invalid payloads |
 | 22 | [Bag Page & Name-Only WhatsApp Checkout](./22-bag-page-and-whatsapp-checkout.md) | 08, 20, 21 | ready-for-agent | `bag-view.test.tsx` passes Name check, `wa.me` URL & non-blocking log |
