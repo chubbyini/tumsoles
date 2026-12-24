@@ -4,7 +4,7 @@
 
 **Blocked by:** 06-validation-and-phone-normalizer, 07-bag-reducer-and-storage-codec
 
-**Status:** ready-for-agent
+**Status:** done (commit `0349e75`, Manual Test Milestone verified: `whatsapp.test.ts` 7/7 passed, zero prices & exact template verified)
 
 **Files:**
 - Create: `src/domain/whatsapp.ts`, `tests/domain/whatsapp.test.ts`
