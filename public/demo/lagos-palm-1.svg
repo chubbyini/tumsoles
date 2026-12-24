@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500" fill="none">
+  <defs>
+    <linearGradient id="lp1-bg" x1="0" y1="0" x2="400" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="100%" stop-color="#F3ECE2"/>
+    </linearGradient>
+    <linearGradient id="lp1-leather" x1="120" y1="150" x2="280" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8C5A3C"/>
+      <stop offset="100%" stop-color="#6B5B50"/>
+    </linearGradient>
+    <linearGradient id="lp1-sole" x1="140" y1="70" x2="260" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F3ECE2"/>
+      <stop offset="100%" stop-color="#E5DDD2"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="500" fill="url(#lp1-bg)"/>
+  <!-- Editorial studio arch -->
+  <path d="M56 444V210C56 130.47 120.47 66 200 66C279.53 66 344 130.47 344 210V444" stroke="#E5DDD2" stroke-width="1.5"/>
+  <ellipse cx="206" cy="416" rx="92" ry="18" fill="#1F1915" fill-opacity="0.08"/>
+
+  <!-- Top-3/4 view of Lagos Palm Slipper -->
+  <g transform="rotate(-8 200 250)">
+    <!-- Outsole edge shadow -->
+    <path d="M148 92C176 74 226 78 250 108C272 136 270 198 260 252C252 296 254 348 242 384C230 416 196 426 168 416C140 406 132 372 134 334C136 286 128 228 126 176C124 134 128 106 148 92Z" fill="#1F1915"/>
+    <!-- Footbed -->
+    <path d="M146 86C174 68 224 72 248 102C270 130 268 192 258 246C250 290 252 342 240 378C228 410 194 420 166 410C138 400 130 366 132 328C134 280 126 222 124 170C122 128 126 100 146 86Z" fill="url(#lp1-sole)" stroke="#6B5B50" stroke-width="2"/>
+    <!-- Perimeter stitch -->
+    <path d="M150 96C175 80 218 83 240 110C259 134 257 192 248 244C240 288 242 338 231 372C220 400 191 409 169 400C146 392 140 362 141 326C143 280 136 224 134 173C132 135 135 108 150 96Z" stroke="#8C5A3C" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity="0.7"/>
+    <!-- Heel cushion pad -->
+    <path d="M154 316C172 308 214 310 226 326C234 348 228 380 210 392C190 402 162 396 152 376C144 356 144 328 154 316Z" fill="#E5DDD2" stroke="#6B5B50" stroke-width="1.2"/>
+    <!-- Strap under-shadow -->
+    <path d="M126 184C156 196 228 198 264 178L258 244C222 260 156 260 130 242Z" fill="#1F1915" fill-opacity="0.16"/>
+    <!-- Classic Palm H-cut upper strap -->
+    <path d="M124 166C154 176 182 178 196 190C210 178 238 174 268 160L264 234C234 246 210 246 196 234C182 246 156 248 128 236Z" fill="url(#lp1-leather)" stroke="#1F1915" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Sculpted center notch & fold highlight -->
+    <path d="M132 176C158 184 182 186 196 196C210 186 236 182 262 170" stroke="#FAF7F2" stroke-width="1.2" stroke-opacity="0.45"/>
+    <path d="M133 226C159 236 182 236 196 226C210 236 234 236 259 225" stroke="#FAF7F2" stroke-width="1.2" stroke-dasharray="3 3" stroke-opacity="0.55"/>
+    <!-- Toe bar detail -->
+    <path d="M196 190V234" stroke="#1F1915" stroke-width="1.5" stroke-opacity="0.45"/>
+  </g>
+</svg>

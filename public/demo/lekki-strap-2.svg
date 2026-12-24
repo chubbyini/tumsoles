@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500" fill="none">
+  <defs>
+    <linearGradient id="ls2-bg" x1="0" y1="0" x2="0" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="100%" stop-color="#F3ECE2"/>
+    </linearGradient>
+    <linearGradient id="ls2-strap" x1="160" y1="230" x2="300" y2="315" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8C5A3C"/>
+      <stop offset="100%" stop-color="#6B5B50"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="500" fill="url(#ls2-bg)"/>
+  <line x1="48" y1="358" x2="352" y2="358" stroke="#E5DDD2" stroke-width="1.5"/>
+  <ellipse cx="200" cy="358" rx="136" ry="11" fill="#1F1915" fill-opacity="0.1"/>
+
+  <!-- Side profile of Lekki Strap -->
+  <!-- Slim espresso outsole -->
+  <path d="M64 338C64 332 72 328 86 328H318C332 328 338 332 338 340C338 347 330 350 314 350H84C70 350 64 345 64 338Z" fill="#1F1915"/>
+  <!-- Leather insole layer -->
+  <path d="M66 326C66 320 74 316 90 316H314C328 316 336 320 336 326C336 330 328 332 314 332H84C72 332 66 329 66 326Z" fill="#8C5A3C" stroke="#1F1915" stroke-width="1.5"/>
+  <path d="M74 316C124 310 264 310 324 316" stroke="#FAF7F2" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.6"/>
+
+  <!-- Rear instep strap arch + buckle silhouette -->
+  <path d="M164 316C172 272 192 246 218 246C240 246 254 270 258 314L234 316C232 286 224 270 214 270C202 270 192 288 188 316Z" fill="url(#ls2-strap)" stroke="#1F1915" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Front toe strap arch -->
+  <path d="M226 316C234 276 252 254 276 254C298 254 310 276 312 314L288 316C286 290 278 276 268 276C256 276 248 292 244 316Z" fill="url(#ls2-strap)" stroke="#1F1915" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- Side buckle hardware accents -->
+  <rect x="202" y="250" width="22" height="16" rx="3" fill="#FAF7F2" stroke="#1F1915" stroke-width="2"/>
+  <rect x="262" y="258" width="20" height="14" rx="3" fill="#FAF7F2" stroke="#1F1915" stroke-width="2"/>
+
+  <!-- Hardware detail callout badge -->
+  <rect x="134" y="102" width="132" height="80" rx="40" fill="#FAF7F2" stroke="#E5DDD2" stroke-width="1.5"/>
+  <rect x="156" y="132" width="88" height="20" rx="4" fill="#8C5A3C" stroke="#1F1915" stroke-width="1.5"/>
+  <rect x="184" y="125" width="32" height="34" rx="5" fill="#FAF7F2" stroke="#1F1915" stroke-width="2.2"/>
+  <line x1="200" y1="125" x2="200" y2="142" stroke="#1F1915" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="170" cy="142" r="2.2" fill="#1F1915"/>
+  <circle cx="230" cy="142" r="2.2" fill="#1F1915"/>
+</svg>

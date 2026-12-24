@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500" fill="none">
+  <defs>
+    <linearGradient id="yc1-bg" x1="0" y1="0" x2="400" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="100%" stop-color="#F3ECE2"/>
+    </linearGradient>
+    <linearGradient id="yc1-tan" x1="110" y1="150" x2="290" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8C5A3C"/>
+      <stop offset="100%" stop-color="#6B5B50"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="500" fill="url(#yc1-bg)"/>
+  <rect x="44" y="44" width="312" height="412" rx="156" stroke="#E5DDD2" stroke-width="1.5"/>
+  <ellipse cx="204" cy="414" rx="88" ry="16" fill="#1F1915" fill-opacity="0.08"/>
+
+  <!-- Top-3/4 view of Yaba Cross -->
+  <g transform="rotate(7 200 250)">
+    <!-- Espresso outsole -->
+    <path d="M150 90C180 78 228 82 252 106C274 130 272 194 264 252C258 298 262 350 248 386C236 416 200 426 172 418C144 410 134 378 136 338C138 286 128 222 126 170C124 128 130 100 150 90Z" fill="#1F1915"/>
+    <!-- Warm sand suede-touch footbed -->
+    <path d="M148 84C178 72 226 76 250 100C272 124 270 188 262 246C256 292 260 344 246 380C234 410 198 420 170 412C142 404 132 372 134 332C136 280 126 216 124 164C122 122 128 94 148 84Z" fill="#F3ECE2" stroke="#6B5B50" stroke-width="2"/>
+    <!-- Footbed welt stitch -->
+    <path d="M152 94C178 84 220 87 241 108C260 128 258 188 251 244C246 288 249 338 237 372C226 398 196 408 173 401C149 394 142 366 143 330C145 280 136 218 134 167C132 130 137 104 152 94Z" stroke="#8C5A3C" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity="0.65"/>
+
+    <!-- Under strap (Cocoa) -->
+    <path d="M126 160L264 234L250 268L124 198Z" fill="#6B5B50" stroke="#1F1915" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M130 168L256 236" stroke="#FAF7F2" stroke-width="1.1" stroke-dasharray="3 3" stroke-opacity="0.55"/>
+
+    <!-- Overlap shadow -->
+    <path d="M154 218L226 184L244 218L174 252Z" fill="#1F1915" fill-opacity="0.22"/>
+
+    <!-- Over strap (Burnished Leather) -->
+    <path d="M268 158L130 236L142 272L270 198Z" fill="url(#yc1-tan)" stroke="#1F1915" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M264 167L138 239" stroke="#FAF7F2" stroke-width="1.2" stroke-dasharray="3 3" stroke-opacity="0.6"/>
+    <path d="M265 191L146 261" stroke="#FAF7F2" stroke-width="1.1" stroke-dasharray="3 3" stroke-opacity="0.5"/>
+
+    <!-- Embossed heel stamp -->
+    <ellipse cx="192" cy="356" rx="24" ry="34" fill="#E5DDD2" stroke="#6B5B50" stroke-width="1.1"/>
+  </g>
+</svg>

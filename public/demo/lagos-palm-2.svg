@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500" fill="none">
+  <defs>
+    <linearGradient id="lp2-bg" x1="0" y1="0" x2="0" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="100%" stop-color="#F3ECE2"/>
+    </linearGradient>
+    <linearGradient id="lp2-strap" x1="120" y1="180" x2="250" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8C5A3C"/>
+      <stop offset="100%" stop-color="#6B5B50"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="500" fill="url(#lp2-bg)"/>
+  <!-- Minimalist plinth line -->
+  <line x1="48" y1="354" x2="352" y2="354" stroke="#E5DDD2" stroke-width="1.5"/>
+  <ellipse cx="200" cy="354" rx="134" ry="11" fill="#1F1915" fill-opacity="0.1"/>
+
+  <!-- Side profile view of Lagos Palm -->
+  <!-- Sole base (espresso rubber outsole) -->
+  <path d="M64 334C64 328 70 326 84 326H316C330 326 338 330 338 338C338 345 330 348 314 348H86C70 348 64 342 64 334Z" fill="#1F1915"/>
+  <!-- Midsole leather welt -->
+  <path d="M66 324C66 318 74 314 88 314H312C328 314 338 318 338 326C338 330 330 332 314 332H84C72 332 66 329 66 324Z" fill="#8C5A3C" stroke="#1F1915" stroke-width="1.5"/>
+  <!-- Contoured footbed top rim -->
+  <path d="M74 314C96 306 142 308 188 310C234 312 284 304 324 314" stroke="#F3ECE2" stroke-width="2" stroke-linecap="round"/>
+  <!-- Stacked low heel lift -->
+  <path d="M68 334H132V348H86C72 348 68 342 68 334Z" fill="#6B5B50"/>
+
+  <!-- Arching Palm strap in side profile -->
+  <path d="M168 316C174 268 194 240 232 238C268 236 286 266 292 314L254 316C250 282 238 266 222 266C204 266 196 286 192 316Z" fill="url(#lp2-strap)" stroke="#1F1915" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Inner lining shadow -->
+  <path d="M192 314C196 286 205 267 222 267C238 267 249 283 254 314" stroke="#1F1915" stroke-width="2" stroke-opacity="0.45"/>
+  <!-- Saddle-stitch detail along strap edge -->
+  <path d="M178 308C184 268 202 246 232 245C260 244 276 268 282 306" stroke="#FAF7F2" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity="0.7"/>
+
+  <!-- Detail inset: stitching & sole grain badge in upper frame -->
+  <circle cx="200" cy="146" r="52" fill="#FAF7F2" stroke="#E5DDD2" stroke-width="1.5"/>
+  <path d="M162 146C174 134 226 134 238 146" stroke="#8C5A3C" stroke-width="8" stroke-linecap="round"/>
+  <path d="M166 146C178 137 222 137 234 146" stroke="#FAF7F2" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <path d="M166 164H234" stroke="#1F1915" stroke-width="3" stroke-linecap="round"/>
+  <path d="M170 158H230" stroke="#6B5B50" stroke-width="2" stroke-linecap="round"/>
+</svg>

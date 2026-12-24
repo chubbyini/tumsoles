@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500" fill="none">
+  <defs>
+    <linearGradient id="us2-bg" x1="0" y1="0" x2="0" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="100%" stop-color="#F3ECE2"/>
+    </linearGradient>
+    <linearGradient id="us2-pad" x1="170" y1="220" x2="295" y2="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8C5A3C"/>
+      <stop offset="100%" stop-color="#6B5B50"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="500" fill="url(#us2-bg)"/>
+  <line x1="48" y1="364" x2="352" y2="364" stroke="#E5DDD2" stroke-width="1.5"/>
+  <ellipse cx="200" cy="364" rx="138" ry="12" fill="#1F1915" fill-opacity="0.1"/>
+
+  <!-- Side profile of Unilag Slide: sculpted thick cup-sole -->
+  <path d="M62 324C62 310 74 302 92 304C136 308 264 312 314 304C332 302 340 314 338 332C336 346 324 352 306 352H92C72 352 62 342 62 324Z" fill="#1F1915"/>
+  <!-- Midsole groove accent -->
+  <path d="M72 332C120 338 276 338 328 332" stroke="#6B5B50" stroke-width="2" stroke-linecap="round"/>
+  <!-- Footbed rim highlight -->
+  <path d="M74 308C124 314 268 316 324 308" stroke="#E5DDD2" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Padded dome band in side profile -->
+  <path d="M164 312C170 250 198 226 238 228C276 230 296 260 302 310L264 312C260 278 248 262 230 262C210 262 200 280 196 312Z" fill="url(#us2-pad)" stroke="#1F1915" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Rib lines on padded strap -->
+  <path d="M214 232C222 246 226 256 228 262" stroke="#1F1915" stroke-width="1.5" stroke-opacity="0.45"/>
+  <path d="M248 232C256 246 260 258 262 266" stroke="#1F1915" stroke-width="1.5" stroke-opacity="0.45"/>
+
+  <!-- Cushion cross-section badge -->
+  <circle cx="200" cy="140" r="50" fill="#FAF7F2" stroke="#E5DDD2" stroke-width="1.5"/>
+  <rect x="164" y="122" width="72" height="22" rx="11" fill="#8C5A3C" stroke="#1F1915" stroke-width="1.5"/>
+  <line x1="186" y1="122" x2="186" y2="144" stroke="#1F1915" stroke-width="1.2" stroke-opacity="0.45"/>
+  <line x1="214" y1="122" x2="214" y2="144" stroke="#1F1915" stroke-width="1.2" stroke-opacity="0.45"/>
+  <rect x="164" y="148" width="72" height="14" rx="7" fill="#1F1915"/>
+</svg>

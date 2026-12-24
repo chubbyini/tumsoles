@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500" fill="none">
+  <defs>
+    <linearGradient id="yc2-bg" x1="0" y1="0" x2="0" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="100%" stop-color="#F3ECE2"/>
+    </linearGradient>
+    <linearGradient id="yc2-over" x1="150" y1="220" x2="290" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8C5A3C"/>
+      <stop offset="100%" stop-color="#6B5B50"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="500" fill="url(#yc2-bg)"/>
+  <line x1="48" y1="356" x2="352" y2="356" stroke="#E5DDD2" stroke-width="1.5"/>
+  <ellipse cx="200" cy="356" rx="136" ry="11" fill="#1F1915" fill-opacity="0.1"/>
+
+  <!-- Side elevation of Yaba Cross -->
+  <!-- Outsole -->
+  <path d="M62 336C62 330 70 326 84 326H318C332 326 340 330 340 338C340 346 332 350 316 350H84C68 350 62 344 62 336Z" fill="#1F1915"/>
+  <!-- Midsole -->
+  <path d="M64 324C64 318 72 314 88 314H314C330 314 338 318 338 326C338 330 330 332 314 332H84C72 332 64 329 64 324Z" fill="#E5DDD2" stroke="#6B5B50" stroke-width="1.5"/>
+  <!-- Heel block accent -->
+  <path d="M66 334H128V350H84C70 350 66 344 66 334Z" fill="#6B5B50"/>
+
+  <!-- Rear crossing strap (cocoa) -->
+  <path d="M158 316C166 266 190 238 228 240C256 242 270 268 274 314L244 316C240 284 232 268 218 268C200 268 188 286 184 316Z" fill="#6B5B50" stroke="#1F1915" stroke-width="1.8" stroke-linejoin="round"/>
+
+  <!-- Front crossing strap overlapping (burnished leather) -->
+  <path d="M188 316C198 268 224 232 260 234C292 236 306 266 308 314L274 316C272 282 262 264 246 264C228 264 216 286 212 316Z" fill="url(#yc2-over)" stroke="#1F1915" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M198 308C208 268 230 242 258 243C282 244 294 268 298 308" stroke="#FAF7F2" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity="0.7"/>
+
+  <!-- Upper architectural motif -->
+  <g opacity="0.9">
+    <rect x="136" y="102" width="128" height="82" rx="41" fill="#FAF7F2" stroke="#E5DDD2" stroke-width="1.5"/>
+    <path d="M164 128L236 158" stroke="#6B5B50" stroke-width="12" stroke-linecap="round"/>
+    <path d="M236 128L164 158" stroke="#8C5A3C" stroke-width="12" stroke-linecap="round"/>
+    <path d="M236 128L164 158" stroke="#FAF7F2" stroke-width="1.2" stroke-dasharray="3 3" stroke-opacity="0.75"/>
+  </g>
+</svg>
