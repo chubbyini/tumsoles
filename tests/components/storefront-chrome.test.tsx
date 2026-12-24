@@ -78,8 +78,8 @@ describe("Storefront chrome (SiteHeader, TrustStrip, SiteFooter)", () => {
     expect(container.textContent).not.toMatch(/[₦$£€]|NGN/i);
   });
 
-  it("renders SiteFooter with brandName, Male, Female, Bag, and Vendor CMS link", () => {
-    render(<SiteFooter brandName="Tumssoles" />);
+  it("renders SiteFooter with brandName, Male, Female, and Bag links without exposing /admin", () => {
+    const { container } = render(<SiteFooter brandName="Tumssoles" />);
 
     expect(screen.getByText("Tumssoles")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /^male$/i })).toHaveAttribute(
@@ -95,8 +95,9 @@ describe("Storefront chrome (SiteHeader, TrustStrip, SiteFooter)", () => {
       "/bag"
     );
     expect(
-      screen.getByRole("link", { name: /vendor cms/i })
-    ).toHaveAttribute("href", "/admin");
+      screen.queryByRole("link", { name: /vendor cms|admin/i })
+    ).not.toBeInTheDocument();
+    expect(container.querySelector('a[href*="/admin"]')).toBeNull();
   });
 
   it("skips rendering SiteHeader, TrustStrip, and SiteFooter on /admin routes", () => {

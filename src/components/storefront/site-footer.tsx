@@ -8,7 +8,7 @@ export interface SiteFooterProps {
 }
 
 /**
- * Warm minimalist storefront footer with Section links, Bag link, and subtle Vendor CMS entry.
+ * Warm minimalist storefront footer with Section links and Bag link.
  * Skips rendering on /admin/* routes.
  */
 export function SiteFooter({ brandName = "Tumssoles" }: SiteFooterProps) {
@@ -42,12 +42,6 @@ export function SiteFooter({ brandName = "Tumssoles" }: SiteFooterProps) {
           </Link>
           <Link href="/bag" className="transition-colors hover:text-[#1F1915]">
             Bag
-          </Link>
-          <Link
-            href="/admin"
-            className="text-xs text-[#6B5B50]/80 underline-offset-4 transition-colors hover:text-[#8C5A3C] hover:underline"
-          >
-            Vendor CMS
           </Link>
         </nav>
       </div>
