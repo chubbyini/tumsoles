@@ -8,7 +8,7 @@ Each ticket is a self-contained vertical or foundational slice with TDD acceptan
 | 02 | [Vitest & Warm Luxury Theme Tokens](./02-vitest-and-theme-tokens.md) | 01 | done (`e560555`) | `vitest` smoke test passes & `#FAF7F2` / serif+sans tokens verified |
 | 03 | [Demo Footwear SVG Assets](./03-demo-footwear-assets.md) | 01 | done (`d0cc549`) | All `public/demo/*.svg` multi-angle files valid & crisp at 4:5 |
 | 04 | [Domain Types (Glossary-Aligned)](./04-domain-types.md) | 02 | done (`bc2e8cb`) | `tsc --noEmit` passes & zero price/currency fields exist |
-| 05 | [Couple Set Matcher & Cover Promotion](./05-couple-set-matcher.md) | 04 | ready-for-agent | `couple-matcher.test.ts` passes all opposite-section & fallback cases |
+| 05 | [Couple Set Matcher & Cover Promotion](./05-couple-set-matcher.md) | 04 | done (`a87f191`) | `couple-matcher.test.ts` passes all opposite-section & fallback cases |
 | 06 | [Validation Schemas & Phone Normalizer](./06-validation-and-phone-normalizer.md) | 04 | ready-for-agent | `validation.test.ts` passes Nigerian `+234`/`080` normalization |
 | 07 | [Bag Reducer & Safe Storage Codec](./07-bag-reducer-and-storage-codec.md) | 04 | ready-for-agent | `bag.test.ts` passes corrupt JSON recovery & Couple Set unit count |
 | 08 | [WhatsApp Message Formatter & URL Builder](./08-whatsapp-formatter.md) | 06, 07 | ready-for-agent | `whatsapp.test.ts` passes with exact template & zero prices |

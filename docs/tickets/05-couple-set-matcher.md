@@ -4,7 +4,7 @@
 
 **Blocked by:** 04-domain-types
 
-**Status:** ready-for-agent
+**Status:** done (commit `a87f191`, Manual Test Milestone verified: 9/9 couple-matcher tests passed, 15/15 total, tsc & lint 0 errors)
 
 **Files:**
 - Create: `src/domain/couple-matcher.ts`, `tests/domain/couple-matcher.test.ts`
