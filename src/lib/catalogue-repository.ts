@@ -165,6 +165,30 @@ function mapSlipperRow(row: SlipperRow): Slipper {
   };
 }
 
+const MISSING_SCHEMA_MIGRATION_PATH =
+  "supabase/migrations/20261223000001_initial_schema.sql";
+
+/**
+ * Detects Supabase/PostgREST missing-table errors so uninitialized databases
+ * can fall back to demo data instead of failing the storefront with HTTP 500.
+ */
+export function isMissingTableError(
+  error: { code?: string; message?: string } | null | undefined
+): boolean {
+  if (!error) return false;
+  if (error.code === "PGRST205" || error.code === "42P01") {
+    return true;
+  }
+  const message = error.message ?? "";
+  return /could not find the table|does not exist/i.test(message);
+}
+
+function warnMissingTableFallback(context: string): void {
+  console.warn(
+    `[Tumssoles] ${context}: Supabase tables are not initialized yet. Run ${MISSING_SCHEMA_MIGRATION_PATH} in your Supabase SQL Editor. Falling back to demo data.`
+  );
+}
+
 function getDemoSlippers(section?: "male" | "female"): Slipper[] {
   return DEMO_SLIPPERS.filter((slipper) => {
     if (!section) return true;
@@ -199,6 +223,10 @@ export async function getPublicCatalogue(
 
   const { data, error } = await query.order("sort_order", { ascending: true });
   if (error) {
+    if (isMissingTableError(error)) {
+      warnMissingTableFallback("getPublicCatalogue");
+      return getDemoSlippers(section);
+    }
     throw new Error(`Failed to load catalogue: ${error.message}`);
   }
 
@@ -221,6 +249,12 @@ export async function getSlipperBySlug(slug: string): Promise<Slipper | null> {
     .maybeSingle();
 
   if (error) {
+    if (isMissingTableError(error)) {
+      warnMissingTableFallback("getSlipperBySlug");
+      return (
+        getDemoSlippers().find((slipper) => slipper.slug === slug) ?? null
+      );
+    }
     throw new Error(`Failed to load slipper by slug: ${error.message}`);
   }
 
@@ -242,6 +276,10 @@ export async function getAllColours(): Promise<Colour[]> {
     .order("sort_order", { ascending: true });
 
   if (error) {
+    if (isMissingTableError(error)) {
+      warnMissingTableFallback("getAllColours");
+      return [...DEMO_COLOURS].sort((a, b) => a.sortOrder - b.sortOrder);
+    }
     throw new Error(`Failed to load colours: ${error.message}`);
   }
 
@@ -264,6 +302,10 @@ export async function getStoreSettings(): Promise<StoreSettings> {
     .maybeSingle();
 
   if (error) {
+    if (isMissingTableError(error)) {
+      warnMissingTableFallback("getStoreSettings");
+      return DEMO_STORE_SETTINGS;
+    }
     throw new Error(`Failed to load store settings: ${error.message}`);
   }
 

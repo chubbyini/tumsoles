@@ -28,7 +28,7 @@ export function SiteHeader({ brandName = "Tumssoles" }: SiteHeaderProps) {
       <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-2 px-4 sm:h-16 sm:px-6">
         <Link
           href="/"
-          className="shrink-0 font-display text-2xl font-semibold tracking-tight text-[#1F1915] transition-colors hover:text-[#8C5A3C] sm:text-[26px]"
+          className="shrink-0 rounded-md font-display text-2xl font-semibold tracking-tight text-[#1F1915] transition-colors hover:text-[#8C5A3C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5A3C] sm:text-[26px]"
         >
           {brandName}
         </Link>
@@ -39,7 +39,7 @@ export function SiteHeader({ brandName = "Tumssoles" }: SiteHeaderProps) {
         >
           <Link
             href="/male"
-            className={`whitespace-nowrap text-sm font-medium transition-colors ${
+            className={`whitespace-nowrap rounded-md px-1 py-0.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5A3C] ${
               pathname === "/male"
                 ? "text-[#8C5A3C]"
                 : "text-[#6B5B50] hover:text-[#1F1915]"
@@ -49,7 +49,7 @@ export function SiteHeader({ brandName = "Tumssoles" }: SiteHeaderProps) {
           </Link>
           <Link
             href="/female"
-            className={`whitespace-nowrap text-sm font-medium transition-colors ${
+            className={`whitespace-nowrap rounded-md px-1 py-0.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5A3C] ${
               pathname === "/female"
                 ? "text-[#8C5A3C]"
                 : "text-[#6B5B50] hover:text-[#1F1915]"
@@ -60,7 +60,7 @@ export function SiteHeader({ brandName = "Tumssoles" }: SiteHeaderProps) {
           <Link
             href="/bag"
             aria-label={`Bag (${displayCount})`}
-            className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1.5 text-sm font-medium transition-colors sm:px-3 ${
+            className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5A3C] sm:px-3 ${
               pathname === "/bag"
                 ? "border-[#8C5A3C] bg-[#F3ECE2] text-[#1F1915]"
                 : "border-[#E5DDD2] bg-[#FAF7F2] text-[#1F1915] hover:border-[#8C5A3C]/60 hover:bg-[#F3ECE2]"

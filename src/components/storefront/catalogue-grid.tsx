@@ -74,7 +74,7 @@ export function CatalogueGrid({
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setSelectedSection(tab.value)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors sm:text-sm ${
+                  className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5A3C] sm:text-sm ${
                     isActive
                       ? "bg-[#1F1915] text-[#FAF7F2]"
                       : "text-[#6B5B50] hover:text-[#1F1915]"
@@ -96,7 +96,7 @@ export function CatalogueGrid({
             type="button"
             aria-pressed={selectedColourId === null}
             onClick={() => setSelectedColourId(null)}
-            className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors sm:text-sm ${
+            className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5A3C] sm:text-sm ${
               selectedColourId === null
                 ? "border-[#1F1915] bg-[#1F1915] text-[#FAF7F2]"
                 : "border-[#E5DDD2] bg-[#FAF7F2] text-[#6B5B50] hover:border-[#8C5A3C]/50 hover:text-[#1F1915]"
@@ -111,11 +111,12 @@ export function CatalogueGrid({
               <button
                 key={colour.id}
                 type="button"
+                aria-label={`Filter by Colour: ${colour.name}`}
                 aria-pressed={isActive}
                 onClick={() =>
                   setSelectedColourId(isActive ? null : colour.id)
                 }
-                className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors sm:text-sm ${
+                className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5A3C] sm:text-sm ${
                   isActive
                     ? "border-[#1F1915] bg-[#1F1915] text-[#FAF7F2]"
                     : "border-[#E5DDD2] bg-[#FAF7F2] text-[#6B5B50] hover:border-[#8C5A3C]/50 hover:text-[#1F1915]"
@@ -153,7 +154,7 @@ export function CatalogueGrid({
           <button
             type="button"
             onClick={handleResetFilters}
-            className="mt-1 rounded-full bg-[#1F1915] px-5 py-2 text-xs font-medium text-[#FAF7F2] transition-colors hover:bg-[#8C5A3C] sm:text-sm"
+            className="mt-1 rounded-full bg-[#1F1915] px-5 py-2 text-xs font-medium text-[#FAF7F2] transition-colors hover:bg-[#8C5A3C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5A3C] sm:text-sm"
           >
             Reset filters
           </button>

@@ -396,4 +396,196 @@ describe("catalogue-repository (Supabase configured)", () => {
       message_text: "Hello Tumssoles!",
     });
   });
+
+  it("isMissingTableError detects Supabase/PostgREST missing-table codes and messages", async () => {
+    const { isMissingTableError } = await import("@/lib/catalogue-repository");
+
+    expect(isMissingTableError(null)).toBe(false);
+    expect(isMissingTableError(undefined)).toBe(false);
+    expect(isMissingTableError({ code: "PGRST205" })).toBe(true);
+    expect(isMissingTableError({ code: "42P01" })).toBe(true);
+    expect(
+      isMissingTableError({
+        message: "Could not find the table 'public.slippers' in the schema cache",
+      })
+    ).toBe(true);
+    expect(
+      isMissingTableError({
+        message: 'relation "public.colours" does not exist',
+      })
+    ).toBe(true);
+    expect(
+      isMissingTableError({
+        code: "42501",
+        message: "permission denied for table slippers",
+      })
+    ).toBe(false);
+    expect(isMissingTableError({ message: "TypeError: fetch failed" })).toBe(
+      false
+    );
+  });
+
+  it("falls back to demo data and logs migration warning on missing-table errors", async () => {
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const missingTableError = {
+      code: "PGRST205",
+      message: "Could not find the table 'public.slippers' in the schema cache",
+    };
+
+    const mockOrder = vi.fn().mockResolvedValue({
+      data: null,
+      error: missingTableError,
+    });
+    const mockIn = vi.fn().mockReturnValue({ order: mockOrder });
+    const mockMaybeSingle = vi.fn().mockResolvedValue({
+      data: null,
+      error: { code: "42P01", message: 'relation "public.slippers" does not exist' },
+    });
+
+    const mockFrom = vi.fn((table: string) => {
+      if (table === "slippers") {
+        return {
+          select: vi.fn().mockReturnValue({
+            in: mockIn,
+            order: mockOrder,
+            eq: vi.fn().mockReturnValue({ maybeSingle: mockMaybeSingle }),
+          }),
+        };
+      }
+      if (table === "colours") {
+        return {
+          select: vi.fn().mockReturnValue({
+            order: vi.fn().mockResolvedValue({
+              data: null,
+              error: { message: "Could not find the table 'public.colours'" },
+            }),
+          }),
+        };
+      }
+      if (table === "store_settings") {
+        return {
+          select: vi.fn().mockReturnValue({
+            eq: vi.fn().mockReturnValue({
+              maybeSingle: vi.fn().mockResolvedValue({
+                data: null,
+                error: { message: 'relation "public.store_settings" does not exist' },
+              }),
+            }),
+          }),
+        };
+      }
+      return {};
+    });
+
+    mockCreateServerClient.mockReturnValue({ from: mockFrom });
+
+    const {
+      getPublicCatalogue,
+      getSlipperBySlug,
+      getAllColours,
+      getStoreSettings,
+    } = await import("@/lib/catalogue-repository");
+
+    const maleSlippers = await getPublicCatalogue("male");
+    expect(maleSlippers.map((s) => s.slug)).toEqual([
+      "lagos-palm",
+      "ikoyi-mule",
+      "unilag-slide",
+      "akoka-weave",
+    ]);
+
+    const slipper = await getSlipperBySlug("lagos-palm");
+    expect(slipper?.name).toBe("Lagos Palm");
+
+    const colours = await getAllColours();
+    expect(colours).toHaveLength(6);
+
+    const settings = await getStoreSettings();
+    expect(settings.brandName).toBe("Tumssoles");
+
+    expect(warnSpy).toHaveBeenCalledTimes(4);
+    for (const call of warnSpy.mock.calls) {
+      expect(String(call[0])).toContain(
+        "supabase/migrations/20261223000001_initial_schema.sql"
+      );
+    }
+
+    warnSpy.mockRestore();
+  });
+
+  it("still throws on non-schema Supabase errors (network/permission/syntax)", async () => {
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const realError = {
+      code: "42501",
+      message: "permission denied for table slippers",
+    };
+
+    const mockOrder = vi.fn().mockResolvedValue({
+      data: null,
+      error: realError,
+    });
+    const mockMaybeSingle = vi.fn().mockResolvedValue({
+      data: null,
+      error: { message: "network timeout" },
+    });
+
+    const mockFrom = vi.fn((table: string) => {
+      if (table === "slippers") {
+        return {
+          select: vi.fn().mockReturnValue({
+            order: mockOrder,
+            eq: vi.fn().mockReturnValue({ maybeSingle: mockMaybeSingle }),
+          }),
+        };
+      }
+      if (table === "colours") {
+        return {
+          select: vi.fn().mockReturnValue({
+            order: vi.fn().mockResolvedValue({
+              data: null,
+              error: { code: "XX000", message: "internal error" },
+            }),
+          }),
+        };
+      }
+      if (table === "store_settings") {
+        return {
+          select: vi.fn().mockReturnValue({
+            eq: vi.fn().mockReturnValue({
+              maybeSingle: vi.fn().mockResolvedValue({
+                data: null,
+                error: { code: "42501", message: "permission denied" },
+              }),
+            }),
+          }),
+        };
+      }
+      return {};
+    });
+
+    mockCreateServerClient.mockReturnValue({ from: mockFrom });
+
+    const {
+      getPublicCatalogue,
+      getSlipperBySlug,
+      getAllColours,
+      getStoreSettings,
+    } = await import("@/lib/catalogue-repository");
+
+    await expect(getPublicCatalogue()).rejects.toThrow(
+      "Failed to load catalogue: permission denied for table slippers"
+    );
+    await expect(getSlipperBySlug("lagos-palm")).rejects.toThrow(
+      "Failed to load slipper by slug: network timeout"
+    );
+    await expect(getAllColours()).rejects.toThrow(
+      "Failed to load colours: internal error"
+    );
+    await expect(getStoreSettings()).rejects.toThrow(
+      "Failed to load store settings: permission denied"
+    );
+
+    expect(warnSpy).not.toHaveBeenCalled();
+    warnSpy.mockRestore();
+  });
 });

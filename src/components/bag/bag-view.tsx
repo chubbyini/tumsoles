@@ -77,7 +77,7 @@ function QuantityControls({
           type="button"
           onClick={onDecrement}
           aria-label="Decrease quantity"
-          className="flex h-8 w-8 items-center justify-center rounded-l-full text-sm font-medium text-[#1F1915] transition hover:bg-[#F3ECE2]"
+          className="flex h-8 w-8 items-center justify-center rounded-l-full text-sm font-medium text-[#1F1915] transition hover:bg-[#F3ECE2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5A3C]"
         >
           −
         </button>
@@ -91,7 +91,7 @@ function QuantityControls({
           type="button"
           onClick={onIncrement}
           aria-label="Increase quantity"
-          className="flex h-8 w-8 items-center justify-center rounded-r-full text-sm font-medium text-[#1F1915] transition hover:bg-[#F3ECE2]"
+          className="flex h-8 w-8 items-center justify-center rounded-r-full text-sm font-medium text-[#1F1915] transition hover:bg-[#F3ECE2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5A3C]"
         >
           +
         </button>
@@ -100,7 +100,7 @@ function QuantityControls({
       <button
         type="button"
         onClick={onRemove}
-        className="text-xs font-medium text-[#6B5B50] underline underline-offset-4 transition hover:text-[#1F1915]"
+        className="rounded text-xs font-medium text-[#6B5B50] underline underline-offset-4 transition hover:text-[#1F1915] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5A3C]"
       >
         Remove
       </button>
@@ -336,7 +336,7 @@ export function BagView({ settings }: BagViewProps) {
         <div className="mt-8">
           <Link
             href="/"
-            className="inline-flex items-center justify-center rounded-full bg-[#1F1915] px-7 py-3.5 text-sm font-medium text-[#FAF7F2] transition hover:bg-[#3A3029]"
+            className="inline-flex items-center justify-center rounded-full bg-[#1F1915] px-7 py-3.5 text-sm font-medium text-[#FAF7F2] transition hover:bg-[#3A3029] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5A3C]"
           >
             Explore Slippers
           </Link>

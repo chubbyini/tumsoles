@@ -211,7 +211,11 @@ export function CoupleSetPicker({
                 <span className="text-[#6B5B50]">{activeColour2.name}</span>
               )}
             </div>
-            <div className="flex flex-wrap gap-2.5">
+            <div
+              role="group"
+              aria-label="Partner 2 Colour"
+              className="flex flex-wrap gap-2.5"
+            >
               {selectedPartner2.colours.map((colour) => {
                 const isSelected = activeColour2?.id === colour.id;
                 return (
@@ -247,7 +251,11 @@ export function CoupleSetPicker({
                 <span className="text-[#6B5B50]">EU {selectedSize2}</span>
               )}
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div
+              role="group"
+              aria-label="Partner 2 EU Size"
+              className="flex flex-wrap gap-2"
+            >
               {selectedPartner2.sizes.map((size) => {
                 const isSelected = selectedSize2 === size;
                 return (
