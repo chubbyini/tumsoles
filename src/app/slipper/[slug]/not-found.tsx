@@ -27,7 +27,7 @@ export default function SlipperNotFound() {
         </h1>
 
         <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-[#6B5B50] sm:text-base">
-          That Slipper may have rotated out of our Lagos workshop or the link
+          That Slipper may have rotated out of our workshop or the link
           might be mistyped. Browse our Male, Female, and Unisex pairs below.
         </p>
 

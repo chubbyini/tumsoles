@@ -28,7 +28,7 @@ const SECTION_COPY: Record<
     eyebrow: "Male Section",
     title: "Male Slippers",
     description:
-      "Structured leather palms, clean slides, and Unisex staples handcrafted in Lagos. Pick your Colour, add to your Bag, and confirm price & pay directly on WhatsApp.",
+      "Structured leather palms, clean slides, and Unisex staples handcrafted in full-grain leather. Pick your Colour, add to your Bag, and confirm price & pay directly on WhatsApp.",
     alternateHref: "/female",
     alternateLabel: "Female Section",
   },
@@ -36,7 +36,7 @@ const SECTION_COPY: Record<
     eyebrow: "Female Section",
     title: "Female Slippers",
     description:
-      "Minimalist leather mules, strappy flats, and Unisex pairs handcrafted in Lagos. Pick your Colour, add to your Bag, and confirm price & pay directly on WhatsApp.",
+      "Minimalist leather mules, strappy flats, and Unisex pairs handcrafted in full-grain leather. Pick your Colour, add to your Bag, and confirm price & pay directly on WhatsApp.",
     alternateHref: "/male",
     alternateLabel: "Male Section",
   },

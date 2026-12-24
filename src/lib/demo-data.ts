@@ -3,7 +3,7 @@ import type { Colour, Slipper, StoreSettings } from "@/domain/types";
 export const DEMO_STORE_SETTINGS: StoreSettings = {
   brandName: "Tumssoles",
   whatsappNumber: "2348000000000",
-  campusTrustLine: "Handcrafted in Lagos · UNILAG on-campus & Lagos delivery",
+  campusTrustLine: "Handcrafted leather footwear",
   whatsappGreeting: "Hello Tumssoles!",
 };
 
@@ -123,9 +123,9 @@ export const DEMO_SLIPPERS: Slipper[] = [
     sizes: [...DEMO_SIZES],
   },
   {
-    id: "demo-slipper-unilag-slide",
+    id: "demo-slipper-marina-slide",
     name: "Marina Slide",
-    slug: "unilag-slide",
+    slug: "marina-slide",
     section: "unisex",
     description:
       "Lightweight contoured slip-on slide made for effortless daily wear and easy Couple Set pairing.",
@@ -137,7 +137,7 @@ export const DEMO_SLIPPERS: Slipper[] = [
     isAvailable: true,
     featured: true,
     sortOrder: 4,
-    images: buildDemoImages("demo-slipper-unilag-slide", "unilag-slide"),
+    images: buildDemoImages("demo-slipper-marina-slide", "marina-slide"),
     colours: pickColours([
       "Espresso",
       "Saddle Brown",
@@ -173,11 +173,11 @@ export const DEMO_SLIPPERS: Slipper[] = [
     slug: "akoka-weave",
     section: "unisex",
     description:
-      "Hand-woven artisanal leather upper on a structured sole, currently resting between small-batch Lagos drops.",
+      "Hand-woven artisanal leather upper on a structured sole, currently resting between small-batch drops.",
     highlights: [
       "Hand-braided leather vamp",
       "Structured leather welt",
-      "Small-batch Lagos craftsmanship",
+      "Small-batch craftsmanship",
     ],
     isAvailable: false,
     featured: false,

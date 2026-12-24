@@ -26,7 +26,7 @@ export function SiteFooter({ brandName = "Tumssoles" }: SiteFooterProps) {
             {brandName}
           </p>
           <p className="text-xs text-[#6B5B50]">
-            Warm minimalist Lagos footwear • Confirm price &amp; pay directly on WhatsApp
+            Handcrafted leather footwear • Confirm price &amp; custom pairs on WhatsApp
           </p>
         </div>
 

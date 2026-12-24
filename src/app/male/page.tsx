@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Male Slippers — Tumssoles",
     description:
-      "Handcrafted Lagos leather palms, slides, and Unisex Slippers.",
+      "Handcrafted leather palms, slides, and Unisex Slippers.",
     type: "website",
     url: "/male",
   },

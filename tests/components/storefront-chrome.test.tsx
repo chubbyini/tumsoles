@@ -67,21 +67,25 @@ describe("Storefront chrome (SiteHeader, TrustStrip, SiteFooter)", () => {
     });
   });
 
-  it("renders TrustStrip with campusTrustLine and WhatsApp reassurance without prices", () => {
-    const trustLine = "Handcrafted in Lagos · UNILAG on-campus & Lagos delivery";
-    const { container } = render(<TrustStrip campusTrustLine={trustLine} />);
+  it("renders TrustStrip with WhatsApp reassurance and zero prices", () => {
+    const { container } = render(
+      <TrustStrip campusTrustLine="Handcrafted leather footwear" />
+    );
 
-    expect(screen.getByText(trustLine)).toBeInTheDocument();
     expect(
       screen.getByText(/Confirm price & custom pairs on WhatsApp/i)
     ).toBeInTheDocument();
-    expect(container.textContent).not.toMatch(/[₦$£€]|NGN/i);
+    expect(container.textContent).not.toMatch(/Lagos|UNILAG|[₦$£€]|NGN/i);
   });
 
-  it("renders SiteFooter with brandName, Male, Female, and Bag links without exposing /admin", () => {
+  it("renders SiteFooter with brandName, Male, Female, and Bag links without exposing /admin or Lagos", () => {
     const { container } = render(<SiteFooter brandName="Tumssoles" />);
 
     expect(screen.getByText("Tumssoles")).toBeInTheDocument();
+    expect(
+      screen.getByText(/Handcrafted leather footwear/i)
+    ).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/Lagos/i);
     expect(screen.getByRole("link", { name: /^male$/i })).toHaveAttribute(
       "href",
       "/male"

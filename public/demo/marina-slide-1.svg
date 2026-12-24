@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500" fill="none">
+  <defs>
+    <linearGradient id="us1-bg" x1="0" y1="0" x2="400" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="100%" stop-color="#F3ECE2"/>
+    </linearGradient>
+    <linearGradient id="us1-band" x1="120" y1="150" x2="275" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8C5A3C"/>
+      <stop offset="100%" stop-color="#6B5B50"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="500" fill="url(#us1-bg)"/>
+  <rect x="52" y="52" width="296" height="396" rx="28" stroke="#E5DDD2" stroke-width="1.5"/>
+  <ellipse cx="204" cy="414" rx="92" ry="18" fill="#1F1915" fill-opacity="0.09"/>
+
+  <!-- Top-3/4 view of Unilag Slide -->
+  <g transform="rotate(-7 200 250)">
+    <!-- Thick contoured cup sole -->
+    <path d="M150 86C182 74 228 78 252 106C274 134 274 198 264 256C256 302 258 352 246 386C234 418 196 426 168 416C138 406 130 374 132 332C134 282 126 218 124 166C122 124 130 96 150 86Z" fill="#1F1915"/>
+    <!-- Inner footbed basin -->
+    <path d="M154 94C182 84 222 88 244 112C264 136 264 196 255 252C248 296 249 344 238 376C228 404 194 412 170 404C144 396 138 366 139 328C141 280 134 220 132 170C130 132 137 104 154 94Z" fill="#F3ECE2" stroke="#6B5B50" stroke-width="1.8"/>
+    <!-- Ergonomic heel cup ring -->
+    <path d="M154 316C174 306 212 308 226 326C234 348 228 380 210 392C190 402 162 396 152 376C144 356 144 328 154 316Z" fill="#E5DDD2"/>
+
+    <!-- Strap shadow -->
+    <path d="M124 176C164 162 224 162 268 176L262 258C222 244 164 244 128 258Z" fill="#1F1915" fill-opacity="0.2"/>
+    <!-- Wide padded single-band upper -->
+    <path d="M122 164C162 150 226 150 270 164L264 246C222 234 164 234 126 246Z" fill="url(#us1-band)" stroke="#1F1915" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Twin debossed padded ribs -->
+    <path d="M127 186C165 174 224 174 267 186" stroke="#1F1915" stroke-width="1.6" stroke-opacity="0.45"/>
+    <path d="M127 189C165 177 224 177 267 189" stroke="#FAF7F2" stroke-width="1.2" stroke-opacity="0.45"/>
+    <path d="M126 214C165 202 223 202 265 214" stroke="#1F1915" stroke-width="1.6" stroke-opacity="0.45"/>
+    <path d="M126 217C165 205 223 205 265 217" stroke="#FAF7F2" stroke-width="1.2" stroke-opacity="0.45"/>
+  </g>
+</svg>

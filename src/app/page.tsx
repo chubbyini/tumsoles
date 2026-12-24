@@ -26,9 +26,9 @@ const FAQ_ITEMS = [
       "Yes. Tap WhatsApp a Custom Design above to chat with us directly without adding items to the Bag. Send a reference photo along with your preferred Colour and EU size.",
   },
   {
-    question: "Do you deliver on UNILAG campus and across Lagos?",
+    question: "Do you offer delivery?",
     answer:
-      "Yes. We offer UNILAG on-campus delivery, doorstep delivery across Lagos, and courier dispatch nationwide.",
+      "Yes. We offer convenient local doorstep delivery and reliable courier dispatch nationwide.",
   },
   {
     question: "How do I know my size?",
@@ -77,18 +77,13 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       {/* Editorial Hero */}
       <section className="relative overflow-hidden rounded-3xl border border-[#E5DDD2] bg-[#F3ECE2] px-5 py-7 sm:px-10 sm:py-11">
         <div className="max-w-2xl space-y-4 sm:space-y-5">
-          <p className="inline-flex items-center gap-2 rounded-full border border-[#E5DDD2] bg-[#FAF7F2] px-3 py-1 text-[11px] font-medium tracking-wide text-[#8C5A3C] sm:text-xs">
-            <span>{settings.campusTrustLine}</span>
-          </p>
-
           <h1 className="font-display text-4xl font-semibold leading-[1.08] tracking-tight text-[#1F1915] sm:text-5xl">
-            Handcrafted Lagos leather, made for everyday ease.
+            Handcrafted leather, made for everyday ease.
           </h1>
 
           <p className="max-w-xl text-sm leading-relaxed text-[#6B5B50] sm:text-base">
-            Clean, enduring silhouettes with UNILAG on-campus &amp; Lagos
-            delivery. Browse the collection, pair a Couple Set, or message us
-            directly if you have a design in mind.
+            Refined comfort at prices that feel right. Explore the collection,
+            match a Couple Set, or bring us your own design.
           </p>
 
           <div className="flex flex-wrap items-center gap-2.5 pt-1">

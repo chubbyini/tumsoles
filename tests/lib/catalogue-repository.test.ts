@@ -48,7 +48,7 @@ describe("catalogue-repository (demo fallback)", () => {
       "lagos-palm",
       "yaba-cross",
       "ikoyi-mule",
-      "unilag-slide",
+      "marina-slide",
       "lekki-strap",
       "akoka-weave",
     ]);
@@ -89,7 +89,7 @@ describe("catalogue-repository (demo fallback)", () => {
     expect(maleSlippers.map((s) => s.slug)).toEqual([
       "lagos-palm",
       "ikoyi-mule",
-      "unilag-slide",
+      "marina-slide",
       "akoka-weave",
     ]);
   });
@@ -106,7 +106,7 @@ describe("catalogue-repository (demo fallback)", () => {
     ).toBe(true);
     expect(femaleSlippers.map((s) => s.slug)).toEqual([
       "yaba-cross",
-      "unilag-slide",
+      "marina-slide",
       "lekki-strap",
       "akoka-weave",
     ]);
@@ -146,7 +146,7 @@ describe("catalogue-repository (demo fallback)", () => {
     expect(settings).toEqual({
       brandName: "Tumssoles",
       whatsappNumber: "2348000000000",
-      campusTrustLine: "Handcrafted in Lagos · UNILAG on-campus & Lagos delivery",
+      campusTrustLine: "Handcrafted leather footwear",
       whatsappGreeting: "Hello Tumssoles!",
     });
   });
@@ -490,7 +490,7 @@ describe("catalogue-repository (Supabase configured)", () => {
     expect(maleSlippers.map((s) => s.slug)).toEqual([
       "lagos-palm",
       "ikoyi-mule",
-      "unilag-slide",
+      "marina-slide",
       "akoka-weave",
     ]);
 

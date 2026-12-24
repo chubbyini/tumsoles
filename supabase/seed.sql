@@ -17,7 +17,7 @@ values (
   1,
   'Tumssoles',
   '2348000000000',
-  'Handcrafted in Lagos · UNILAG on-campus & Lagos delivery',
+  'Handcrafted leather footwear',
   'Hello Tumssoles!'
 )
 on conflict (id) do nothing;
@@ -95,7 +95,7 @@ values
   ),
   (
     'Marina Slide',
-    'unilag-slide',
+    'marina-slide',
     'unisex',
     'Lightweight contoured slip-on slide made for effortless daily wear and easy Couple Set pairing.',
     array[
@@ -125,11 +125,11 @@ values
     'Akoka Weave',
     'akoka-weave',
     'unisex',
-    'Hand-woven artisanal leather upper on a structured sole, currently resting between small-batch Lagos drops.',
+    'Hand-woven artisanal leather upper on a structured sole, currently resting between small-batch drops.',
     array[
       'Hand-braided leather vamp',
       'Structured leather welt',
-      'Small-batch Lagos craftsmanship'
+      'Small-batch craftsmanship'
     ],
     false,
     false,
@@ -149,8 +149,8 @@ with image_seed (slug, storage_path, url, is_cover, sort_order) as (
     ('yaba-cross', 'demo/yaba-cross-2.svg', '/demo/yaba-cross-2.svg', false, 2),
     ('ikoyi-mule', 'demo/ikoyi-mule-1.svg', '/demo/ikoyi-mule-1.svg', true, 1),
     ('ikoyi-mule', 'demo/ikoyi-mule-2.svg', '/demo/ikoyi-mule-2.svg', false, 2),
-    ('unilag-slide', 'demo/unilag-slide-1.svg', '/demo/unilag-slide-1.svg', true, 1),
-    ('unilag-slide', 'demo/unilag-slide-2.svg', '/demo/unilag-slide-2.svg', false, 2),
+    ('marina-slide', 'demo/marina-slide-1.svg', '/demo/marina-slide-1.svg', true, 1),
+    ('marina-slide', 'demo/marina-slide-2.svg', '/demo/marina-slide-2.svg', false, 2),
     ('lekki-strap', 'demo/lekki-strap-1.svg', '/demo/lekki-strap-1.svg', true, 1),
     ('lekki-strap', 'demo/lekki-strap-2.svg', '/demo/lekki-strap-2.svg', false, 2),
     ('akoka-weave', 'demo/akoka-weave-1.svg', '/demo/akoka-weave-1.svg', true, 1),
@@ -185,12 +185,12 @@ with colour_links (slug, colour_name) as (
     ('ikoyi-mule', 'Onyx Black'),
     ('ikoyi-mule', 'Olive Suede'),
     ('ikoyi-mule', 'Cognac'),
-    ('unilag-slide', 'Espresso'),
-    ('unilag-slide', 'Saddle Brown'),
-    ('unilag-slide', 'Cream'),
-    ('unilag-slide', 'Onyx Black'),
-    ('unilag-slide', 'Olive Suede'),
-    ('unilag-slide', 'Cognac'),
+    ('marina-slide', 'Espresso'),
+    ('marina-slide', 'Saddle Brown'),
+    ('marina-slide', 'Cream'),
+    ('marina-slide', 'Onyx Black'),
+    ('marina-slide', 'Olive Suede'),
+    ('marina-slide', 'Cognac'),
     ('lekki-strap', 'Cream'),
     ('lekki-strap', 'Saddle Brown'),
     ('lekki-strap', 'Olive Suede'),
@@ -228,7 +228,7 @@ seeded_slugs (slug) as (
     ('lagos-palm'),
     ('yaba-cross'),
     ('ikoyi-mule'),
-    ('unilag-slide'),
+    ('marina-slide'),
     ('lekki-strap'),
     ('akoka-weave')
 )

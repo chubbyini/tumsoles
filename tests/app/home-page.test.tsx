@@ -70,7 +70,7 @@ const TEST_SLIPPERS: Slipper[] = [
 const TEST_SETTINGS: StoreSettings = {
   brandName: "Tumssoles",
   whatsappNumber: "2348000000000",
-  campusTrustLine: "Handcrafted in Lagos · UNILAG on-campus & Lagos delivery",
+  campusTrustLine: "Handcrafted leather footwear",
   whatsappGreeting: "Hello Tumssoles!",
 };
 
@@ -90,13 +90,21 @@ describe("Storefront Home Page (/)", () => {
     expect(mockGetAllColours).toHaveBeenCalledTimes(1);
     expect(mockGetStoreSettings).toHaveBeenCalledTimes(1);
 
-    // Editorial hero trust & direct WhatsApp CTA
+    // Editorial hero headline, subcopy (no pill), and buttons
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /handcrafted lagos leather, made for everyday ease/i
+      /^Handcrafted leather, made for everyday ease\.$/i
     );
     expect(
-      screen.getByText(TEST_SETTINGS.campusTrustLine)
+      screen.getByText(
+        /Refined comfort at prices that feel right\. Explore the collection, match a Couple Set, or bring us your own design\./i
+      )
     ).toBeInTheDocument();
+    expect(
+      screen.queryByText(TEST_SETTINGS.campusTrustLine)
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /browse collection/i })
+    ).toHaveAttribute("href", "#catalogue");
 
     const directWhatsAppLink = screen.getByRole("link", {
       name: /whatsapp a custom design/i,
@@ -123,9 +131,7 @@ describe("Storefront Home Page (/)", () => {
     expect(
       screen.getByRole("heading", { name: /questions, answered/i })
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(/UNILAG on-campus delivery/i)
-    ).toBeInTheDocument();
+    expect(screen.getByText(/do you offer delivery\?/i)).toBeInTheDocument();
 
     // Catalogue section with Section tabs & Slipper cards
     const catalogueSection = container.querySelector("#catalogue");
@@ -136,11 +142,11 @@ describe("Storefront Home Page (/)", () => {
     expect(screen.getByText("Akoka Slide")).toBeInTheDocument();
     expect(screen.getByText("Moremi Mule")).toBeInTheDocument();
 
-    // Strictly zero prices, zero /admin links, and zero student-pandering copy
+    // Strictly zero prices, zero /admin links, and zero Lagos/UNILAG/student-pandering copy
     expect(container.textContent).not.toMatch(/[₦$€£]|NGN/i);
     expect(container.querySelector('a[href*="/admin"]')).toBeNull();
     expect(container.textContent).not.toMatch(
-      /campus walks|hostel|lecture|link-up/i
+      /Lagos|UNILAG|campus walks|hostel|lecture|link-up/i
     );
   });
 
