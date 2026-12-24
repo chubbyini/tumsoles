@@ -4,7 +4,7 @@ import { CatalogueGrid } from "@/components/storefront/catalogue-grid";
 import { buildDirectWhatsAppUrl } from "@/domain/whatsapp";
 import {
   getAllColours,
-  getPublicCatalogue,
+  getFeaturedCatalogue,
   getStoreSettings,
 } from "@/lib/catalogue-repository";
 
@@ -51,7 +51,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   const [resolvedSearchParams, slippers, colours, settings] = await Promise.all(
     [
       searchParams,
-      getPublicCatalogue(),
+      getFeaturedCatalogue(),
       getAllColours(),
       getStoreSettings(),
     ]
@@ -187,23 +187,40 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         </Link>
       </section>
 
-      {/* Interactive Catalogue */}
+      {/* Featured Collection */}
       <div id="catalogue" className="scroll-mt-20 space-y-4">
         <div className="flex items-baseline justify-between gap-2">
           <h2 className="font-display text-2xl font-semibold text-[#1F1915] sm:text-3xl">
-            The Collection
+            Featured Collection
           </h2>
           <span className="text-xs text-[#6B5B50] sm:text-sm">
-            {slippers.length} {slippers.length === 1 ? "Slipper" : "Slippers"}
+            {slippers.length} Featured
           </span>
         </div>
 
-        <CatalogueGrid
-          slippers={slippers}
-          colours={colours}
-          showSectionTabs={true}
-          activeColourId={activeColourId}
-        />
+        {slippers.length > 0 ? (
+          <CatalogueGrid
+            slippers={slippers}
+            colours={colours}
+            showSectionTabs={true}
+            allTabLabel="Featured"
+            activeColourId={activeColourId}
+          />
+        ) : (
+          <div className="rounded-2xl border border-[#E5DDD2] bg-[#F3ECE2]/60 px-6 py-10 text-center text-sm text-[#6B5B50]">
+            Featured styles are being curated — browse the full collection below.
+          </div>
+        )}
+
+        <div className="flex justify-center pt-2">
+          <Link
+            href="/catalogue"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#1F1915] bg-[#FAF7F2] px-6 py-2.5 text-xs font-medium text-[#1F1915] transition-colors hover:bg-[#1F1915] hover:text-[#FAF7F2] sm:text-sm"
+          >
+            <span>View All Slippers</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
 
       {/* Mobile-First FAQ */}

@@ -197,4 +197,27 @@ describe("CatalogueGrid", () => {
     expect(screen.getByText("Lagoon Cross")).toBeInTheDocument();
     expect(screen.queryByText("Akoka Slide")).not.toBeInTheDocument();
   });
+
+  it("supports custom allTabLabel='Featured' and pageSize Load more batching", () => {
+    render(
+      <CatalogueGrid
+        slippers={SLIPPERS}
+        colours={COLOURS}
+        allTabLabel="Featured"
+        pageSize={2}
+      />
+    );
+
+    expect(
+      screen.getByRole("button", { name: /^featured$/i })
+    ).toBeInTheDocument();
+    expect(screen.getByText("Akoka Slide")).toBeInTheDocument();
+    expect(screen.getByText("Moremi Mule")).toBeInTheDocument();
+    expect(screen.queryByText("Lagoon Cross")).not.toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: /load more slippers \(1 more\)/i })
+    );
+    expect(screen.getByText("Lagoon Cross")).toBeInTheDocument();
+  });
 });

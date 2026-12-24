@@ -79,6 +79,7 @@ function getZodErrorMessage(error: z.ZodError): string {
 
 function revalidateCataloguePaths(slugs: Array<string | undefined | null> = []) {
   revalidatePath("/");
+  revalidatePath("/catalogue");
   revalidatePath("/male");
   revalidatePath("/female");
   revalidatePath("/admin");

@@ -34,6 +34,12 @@ export function SiteFooter({ brandName = "Tumssoles" }: SiteFooterProps) {
           aria-label="Footer navigation"
           className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#6B5B50]"
         >
+          <Link
+            href="/catalogue"
+            className="transition-colors hover:text-[#1F1915]"
+          >
+            All
+          </Link>
           <Link href="/male" className="transition-colors hover:text-[#1F1915]">
             Male
           </Link>

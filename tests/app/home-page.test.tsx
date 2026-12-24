@@ -2,12 +2,12 @@ import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Colour, Slipper, StoreSettings } from "@/domain/types";
 
-const mockGetPublicCatalogue = vi.fn();
+const mockGetFeaturedCatalogue = vi.fn();
 const mockGetAllColours = vi.fn();
 const mockGetStoreSettings = vi.fn();
 
 vi.mock("@/lib/catalogue-repository", () => ({
-  getPublicCatalogue: () => mockGetPublicCatalogue(),
+  getFeaturedCatalogue: () => mockGetFeaturedCatalogue(),
   getAllColours: () => mockGetAllColours(),
   getStoreSettings: () => mockGetStoreSettings(),
 }));
@@ -77,16 +77,16 @@ const TEST_SETTINGS: StoreSettings = {
 describe("Storefront Home Page (/)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mockGetPublicCatalogue.mockResolvedValue(TEST_SLIPPERS);
+    mockGetFeaturedCatalogue.mockResolvedValue(TEST_SLIPPERS);
     mockGetAllColours.mockResolvedValue(TEST_COLOURS);
     mockGetStoreSettings.mockResolvedValue(TEST_SETTINGS);
   });
 
-  it("renders chill editorial hero, direct WhatsApp CTA, Male & Female cards, Couple Set div, FAQ, and zero prices", async () => {
+  it("renders chill editorial hero, direct WhatsApp CTA, Male & Female cards, Couple Set div, Featured collection, FAQ, and zero prices", async () => {
     const ui = await HomePage({ searchParams: Promise.resolve({}) });
     const { container } = render(ui);
 
-    expect(mockGetPublicCatalogue).toHaveBeenCalledTimes(1);
+    expect(mockGetFeaturedCatalogue).toHaveBeenCalledTimes(1);
     expect(mockGetAllColours).toHaveBeenCalledTimes(1);
     expect(mockGetStoreSettings).toHaveBeenCalledTimes(1);
 
@@ -133,12 +133,18 @@ describe("Storefront Home Page (/)", () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/do you offer delivery\?/i)).toBeInTheDocument();
 
-    // Catalogue section with Section tabs & Slipper cards
+    // Featured Collection section with Featured/Male/Female tabs & View All Slippers link
     const catalogueSection = container.querySelector("#catalogue");
     expect(catalogueSection).not.toBeNull();
     expect(
-      screen.getByRole("group", { name: /filter by section/i })
+      screen.getByRole("heading", { name: /featured collection/i })
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /^featured$/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /view all slippers/i })
+    ).toHaveAttribute("href", "/catalogue");
     expect(screen.getByText("Akoka Slide")).toBeInTheDocument();
     expect(screen.getByText("Moremi Mule")).toBeInTheDocument();
 

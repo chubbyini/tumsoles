@@ -112,6 +112,20 @@ describe("catalogue-repository (demo fallback)", () => {
     ]);
   });
 
+  it("getFeaturedCatalogue() returns only featured demo slippers when Supabase is unconfigured", async () => {
+    const { getFeaturedCatalogue } = await import("@/lib/catalogue-repository");
+    const featured = await getFeaturedCatalogue();
+
+    expect(featured).toHaveLength(4);
+    expect(featured.every((s) => s.featured)).toBe(true);
+    expect(featured.map((s) => s.slug)).toEqual([
+      "lagos-palm",
+      "yaba-cross",
+      "ikoyi-mule",
+      "marina-slide",
+    ]);
+  });
+
   it("getSlipperBySlug resolves valid slugs and returns null for unknown slugs", async () => {
     const { getSlipperBySlug } = await import("@/lib/catalogue-repository");
 

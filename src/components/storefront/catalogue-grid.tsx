@@ -10,31 +10,36 @@ export interface CatalogueGridProps {
   initialSection?: "all" | "male" | "female";
   activeColourId?: string;
   showSectionTabs?: boolean;
+  allTabLabel?: string;
+  pageSize?: number;
 }
 
-const SECTION_TABS: Array<{ value: "all" | "male" | "female"; label: string }> =
-  [
-    { value: "all", label: "All" },
-    { value: "male", label: "Male" },
-    { value: "female", label: "Female" },
-  ];
-
-/**
- * Interactive mobile-first Slipper catalogue grid with Section tabs
- * (including Unisex in Male and Female views) and horizontal Colour filter pills.
- */
 export function CatalogueGrid({
   slippers,
   colours,
   initialSection = "all",
   activeColourId,
   showSectionTabs = true,
+  allTabLabel = "All",
+  pageSize = 12,
 }: CatalogueGridProps) {
   const [selectedSection, setSelectedSection] = useState<
     "all" | "male" | "female"
   >(initialSection);
   const [selectedColourId, setSelectedColourId] = useState<string | null>(
     activeColourId ?? null
+  );
+  const [visibleCount, setVisibleCount] = useState<number>(pageSize);
+
+  const sectionTabs = useMemo<
+    Array<{ value: "all" | "male" | "female"; label: string }>
+  >(
+    () => [
+      { value: "all", label: allTabLabel },
+      { value: "male", label: "Male" },
+      { value: "female", label: "Female" },
+    ],
+    [allTabLabel]
   );
 
   const filteredSlippers = useMemo(() => {
@@ -52,9 +57,17 @@ export function CatalogueGrid({
     });
   }, [slippers, selectedSection, selectedColourId]);
 
+  const visibleSlippers = useMemo(
+    () => filteredSlippers.slice(0, visibleCount),
+    [filteredSlippers, visibleCount]
+  );
+
+  const remainingCount = Math.max(0, filteredSlippers.length - visibleCount);
+
   const handleResetFilters = () => {
     setSelectedSection(showSectionTabs ? "all" : initialSection);
     setSelectedColourId(null);
+    setVisibleCount(pageSize);
   };
 
   return (
@@ -66,14 +79,17 @@ export function CatalogueGrid({
             aria-label="Filter by Section"
             className="inline-flex rounded-full border border-[#E5DDD2] bg-[#F3ECE2] p-1"
           >
-            {SECTION_TABS.map((tab) => {
+            {sectionTabs.map((tab) => {
               const isActive = selectedSection === tab.value;
               return (
                 <button
                   key={tab.value}
                   type="button"
                   aria-pressed={isActive}
-                  onClick={() => setSelectedSection(tab.value)}
+                  onClick={() => {
+                    setSelectedSection(tab.value);
+                    setVisibleCount(pageSize);
+                  }}
                   className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5A3C] sm:text-sm ${
                     isActive
                       ? "bg-[#1F1915] text-[#FAF7F2]"
@@ -95,7 +111,10 @@ export function CatalogueGrid({
           <button
             type="button"
             aria-pressed={selectedColourId === null}
-            onClick={() => setSelectedColourId(null)}
+            onClick={() => {
+              setSelectedColourId(null);
+              setVisibleCount(pageSize);
+            }}
             className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5A3C] sm:text-sm ${
               selectedColourId === null
                 ? "border-[#1F1915] bg-[#1F1915] text-[#FAF7F2]"
@@ -113,9 +132,10 @@ export function CatalogueGrid({
                 type="button"
                 aria-label={`Filter by Colour: ${colour.name}`}
                 aria-pressed={isActive}
-                onClick={() =>
-                  setSelectedColourId(isActive ? null : colour.id)
-                }
+                onClick={() => {
+                  setSelectedColourId(isActive ? null : colour.id);
+                  setVisibleCount(pageSize);
+                }}
                 className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5A3C] sm:text-sm ${
                   isActive
                     ? "border-[#1F1915] bg-[#1F1915] text-[#FAF7F2]"
@@ -135,13 +155,27 @@ export function CatalogueGrid({
       </div>
 
       {filteredSlippers.length > 0 ? (
-        <div
-          data-testid="catalogue-grid"
-          className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4"
-        >
-          {filteredSlippers.map((slipper) => (
-            <SlipperCard key={slipper.id} slipper={slipper} />
-          ))}
+        <div className="space-y-6">
+          <div
+            data-testid="catalogue-grid"
+            className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4"
+          >
+            {visibleSlippers.map((slipper) => (
+              <SlipperCard key={slipper.id} slipper={slipper} />
+            ))}
+          </div>
+
+          {remainingCount > 0 && (
+            <div className="flex justify-center">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + pageSize)}
+                className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#E5DDD2] bg-[#FAF7F2] px-6 py-2.5 text-xs font-medium text-[#1F1915] transition-colors hover:border-[#8C5A3C] hover:text-[#8C5A3C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5A3C] sm:text-sm"
+              >
+                Load more Slippers ({remainingCount} more)
+              </button>
+            </div>
+          )}
         </div>
       ) : (
         <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#E5DDD2] bg-[#F3ECE2]/60 px-6 py-12 text-center">

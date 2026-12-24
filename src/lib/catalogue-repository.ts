@@ -234,6 +234,32 @@ export async function getPublicCatalogue(
 }
 
 /**
+ * Fetches featured public Slippers (`featured = true`) ordered by `sort_order`.
+ */
+export async function getFeaturedCatalogue(): Promise<Slipper[]> {
+  if (!isSupabaseConfigured()) {
+    return getDemoSlippers().filter((slipper) => slipper.featured);
+  }
+
+  const supabase = await createServerSupabaseClient();
+  const { data, error } = await supabase
+    .from("slippers")
+    .select(SLIPPER_SELECT)
+    .eq("featured", true)
+    .order("sort_order", { ascending: true });
+
+  if (error) {
+    if (isMissingTableError(error)) {
+      warnMissingTableFallback("getFeaturedCatalogue");
+      return getDemoSlippers().filter((slipper) => slipper.featured);
+    }
+    throw new Error(`Failed to load featured catalogue: ${error.message}`);
+  }
+
+  return ((data ?? []) as unknown as SlipperRow[]).map(mapSlipperRow);
+}
+
+/**
  * Fetches a single Slipper by its URL slug, or null if not found.
  */
 export async function getSlipperBySlug(slug: string): Promise<Slipper | null> {
