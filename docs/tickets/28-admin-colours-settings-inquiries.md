@@ -4,7 +4,7 @@
 
 **Blocked by:** 23-admin-login-and-shell, 24-admin-server-actions
 
-**Status:** ready-for-agent
+**Status:** done (commit `dd852b3`, Manual Test Milestone verified: `admin-colours-settings.test.tsx` & `npm run build` passed)
 
 **Files:**
 - Create: `src/components/admin/colour-manager.tsx`, `src/app/admin/colours/page.tsx`, `src/components/admin/settings-form.tsx`, `src/app/admin/settings/page.tsx`, `src/app/admin/inquiries/page.tsx`
