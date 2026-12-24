@@ -4,7 +4,7 @@
 
 **Blocked by:** 02-vitest-and-theme-tokens
 
-**Status:** ready-for-agent
+**Status:** done (commit `42a0dd2`, Manual Test Milestone verified: `image-compression.test.ts` 13/13 passed, scaling & fallback verified)
 
 **Files:**
 - Create: `src/lib/image-compression.ts`, `tests/lib/image-compression.test.ts`

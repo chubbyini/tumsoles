@@ -12,7 +12,7 @@ Each ticket is a self-contained vertical or foundational slice with TDD acceptan
 | 06 | [Validation Schemas & Phone Normalizer](./06-validation-and-phone-normalizer.md) | 04 | done (`0939806`) | `validation.test.ts` passes Nigerian `+234`/`080` normalization |
 | 07 | [Bag Reducer & Safe Storage Codec](./07-bag-reducer-and-storage-codec.md) | 04 | done (`9ff5d47`) | `bag.test.ts` passes corrupt JSON recovery & Couple Set unit count |
 | 08 | [WhatsApp Message Formatter & URL Builder](./08-whatsapp-formatter.md) | 06, 07 | done (`0349e75`) | `whatsapp.test.ts` passes with exact template & zero prices |
-| 09 | [Client-Side Image Compression Utility](./09-image-compression-util.md) | 02 | ready-for-agent | `image-compression.test.ts` passes scaling & non-browser fallback |
+| 09 | [Client-Side Image Compression Utility](./09-image-compression-util.md) | 02 | done (`42a0dd2`) | `image-compression.test.ts` passes scaling & non-browser fallback |
 | 10 | [Supabase Schema, Strict Admin RLS & Storage](./10-supabase-schema-and-rls.md) | 04 | ready-for-agent | `sql-security.test.ts` confirms RLS on all tables & 4 storage policies |
 | 11 | [Supabase Seed SQL & Setup Docs](./11-supabase-seed-and-setup-docs.md) | 10 | ready-for-agent | `.env.example` clean & `README.md` covers Supabase/admin/Vercel setup |
 | 12 | [Supabase Clients & Admin Route Guard](./12-supabase-clients-and-admin-guard.md) | 10 | ready-for-agent | `npm run build` passes & `/admin` redirects unauthenticated requests |
