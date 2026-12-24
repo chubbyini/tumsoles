@@ -4,7 +4,7 @@
 
 **Blocked by:** 29-error-loading-and-a11y-polish
 
-**Status:** ready-for-agent
+**Status:** done (Manual Test Milestone verified: 27/27 test files [192/192 tests], lint, tsc, build, live 390x844 & 1280x800 browser QA, and whole-branch `pro` review + hardening pass)
 
 **Files:**
 - Verify entire repository (`main..HEAD`)

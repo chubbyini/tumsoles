@@ -193,6 +193,18 @@ export function SlipperConfigurator({
                   aria-pressed={isSelected}
                   onClick={() => {
                     setSelectedColourId(colour.id);
+                    if (isCoupleSet && selectedPartner2) {
+                      const matchingColour2 = selectedPartner2.colours.find(
+                        (c) => c.id === colour.id
+                      );
+                      if (matchingColour2) {
+                        setSelectedColour2(matchingColour2);
+                      } else {
+                        setSelectedPartner2(null);
+                        setSelectedColour2(null);
+                        setSelectedSize2(null);
+                      }
+                    }
                     setAddedFeedback(false);
                   }}
                   className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border bg-[#FAF7F2] px-3.5 py-2 text-xs font-medium text-[#1F1915] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5A3C] ${

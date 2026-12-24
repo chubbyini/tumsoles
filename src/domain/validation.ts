@@ -99,15 +99,15 @@ export const storeSettingsInputSchema = z.strictObject({
 });
 
 const bagSlipperSnapshotFields = {
-  slipperId: z.string().trim().min(1),
-  slipperName: z.string().trim().min(1),
-  slipperSlug: z.string().trim().min(1),
+  slipperId: z.string().trim().min(1).max(120),
+  slipperName: z.string().trim().min(1).max(120),
+  slipperSlug: z.string().trim().min(1).max(120),
   section: sectionSchema,
-  colourId: z.string().trim().min(1),
-  colourName: z.string().trim().min(1),
+  colourId: z.string().trim().min(1).max(120),
+  colourName: z.string().trim().min(1).max(80),
   colourHex: z.string().trim().regex(HEX_COLOUR_REGEX, "Hex must be in #RRGGBB format"),
-  size: z.string().trim().min(1),
-  imageUrl: z.string().trim().min(1).optional(),
+  size: z.string().trim().min(1).max(20),
+  imageUrl: z.string().trim().min(1).max(500).optional(),
 };
 
 const singleBagItemSchema: z.ZodType<SingleBagItem> = z.strictObject({
@@ -137,9 +137,12 @@ export const bagItemSchema = z.union([singleBagItemSchema, coupleSetBagItemSchem
  * Strict validation schema for WhatsApp Inquiry submission payloads.
  */
 export const inquiryInputSchema = z.strictObject({
-  customerName: z.string().trim().min(1, "Your name is required"),
-  items: z.array(bagItemSchema).min(1, "Bag must contain at least one item"),
-  messageText: z.string().trim().min(1, "Inquiry message is required"),
+  customerName: z.string().trim().min(1, "Your name is required").max(120, "Name is too long"),
+  items: z
+    .array(bagItemSchema)
+    .min(1, "Bag must contain at least one item")
+    .max(50, "Too many items in Bag"),
+  messageText: z.string().trim().min(1, "Inquiry message is required").max(4000, "Inquiry message is too long"),
 });
 
 export type SlipperInput = z.infer<typeof slipperInputSchema>;

@@ -159,7 +159,7 @@ describe("MultiImageUploader", () => {
 
     const fileInput = screen.getByLabelText(/upload photos/i) as HTMLInputElement;
     expect(fileInput).toHaveAttribute("type", "file");
-    expect(fileInput).toHaveAttribute("accept", "image/*");
+    expect(fileInput).toHaveAttribute("accept", "image/webp,image/jpeg,image/png");
     expect(fileInput).toHaveAttribute("multiple");
 
     const rawFile1 = new File(["raw-1"], "front.png", { type: "image/png" });

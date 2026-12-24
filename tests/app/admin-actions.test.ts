@@ -142,6 +142,15 @@ function createSupabaseMock(overrides?: {
 
     if (table === "colours") {
       return {
+        select: vi.fn(() => ({
+          in: vi.fn(async (_col: string, ids: string[]) => {
+            calls.push({ table, op: "select" });
+            return {
+              data: ids.map((id) => ({ id })),
+              error: null,
+            };
+          }),
+        })),
         insert: vi.fn((payload: unknown) => {
           calls.push({ table, op: "insert", payload });
           return {

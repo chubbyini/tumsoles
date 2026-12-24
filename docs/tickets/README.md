@@ -33,4 +33,4 @@ Each ticket is a self-contained vertical or foundational slice with TDD acceptan
 | 27 | [Admin Slipper Create & Edit Editor](./27-admin-slipper-editor.md) | 24, 26 | done (`d709948`) | `npm run build` & auto-slug, EU 37–46 + custom sizes, inline colour modal |
 | 28 | [Admin Colours, Settings & Inquiries Pages](./28-admin-colours-settings-inquiries.md) | 23, 24 | done (`dd852b3`) | `npm run build`, live `wa.me` preview & mobile cards verified |
 | 29 | [Error, Loading, 404 & A11y Polish](./29-error-loading-and-a11y-polish.md) | 16, 17, 20, 22, 28 | done (`6d0feaf`) | `npm run lint` & `tsc --noEmit` clean; `/slipper/missing` 404 verified |
-| 30 | [E2E QA Walkthrough & Whole-Branch Review](./30-e2e-qa-and-final-review.md) | 29 | ready-for-agent | Full tests, build, `390x844` + `1280x800` browser QA & `pro` review pass |
+| 30 | [E2E QA Walkthrough & Whole-Branch Review](./30-e2e-qa-and-final-review.md) | 29 | done (`feat/tumssoles-v1`) | Full tests, build, `390x844` + `1280x800` browser QA & `pro` review pass |

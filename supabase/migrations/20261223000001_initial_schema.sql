@@ -434,9 +434,12 @@ create policy "Public insert validated inquiry_logs"
   to anon, authenticated
   with check (
     char_length(trim(customer_name)) > 0
+    and char_length(trim(customer_name)) <= 120
     and jsonb_typeof(items_json) = 'array'
     and jsonb_array_length(items_json) > 0
+    and jsonb_array_length(items_json) <= 50
     and char_length(trim(message_text)) > 0
+    and char_length(trim(message_text)) <= 4000
   );
 
 create policy "Admin read inquiry_logs"
@@ -465,9 +468,19 @@ create policy "Admin delete inquiry_logs"
 -- 8. Storage Bucket & Scoped RLS Policies (slipper-images)
 -- ============================================================================
 
-insert into storage.buckets (id, name, public)
-values ('slipper-images', 'slipper-images', true)
-on conflict (id) do update set public = excluded.public;
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'slipper-images',
+  'slipper-images',
+  true,
+  5242880,
+  array['image/webp', 'image/jpeg', 'image/png']
+)
+on conflict (id) do update
+set
+  public = excluded.public,
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
 
 create policy "Public read slipper-images"
   on storage.objects

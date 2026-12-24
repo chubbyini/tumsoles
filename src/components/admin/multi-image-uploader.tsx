@@ -211,7 +211,7 @@ export function MultiImageUploader({
             <input
               id={inputId}
               type="file"
-              accept="image/*"
+              accept="image/webp,image/jpeg,image/png"
               multiple
               disabled={!supabaseReady || isUploading}
               onChange={handleFileSelection}

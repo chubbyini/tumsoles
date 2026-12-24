@@ -22,8 +22,19 @@ interface PostgrestLikeError {
 }
 
 const slipperImageInputSchema = z.strictObject({
-  storagePath: z.string().trim().min(1, "Image storage path is required"),
-  url: z.string().trim().min(1, "Image URL is required"),
+  storagePath: z.string().trim().min(1, "Image storage path is required").max(500),
+  url: z
+    .string()
+    .trim()
+    .min(1, "Image URL is required")
+    .max(1000)
+    .refine(
+      (value) =>
+        value.startsWith("https://") ||
+        value.startsWith("http://") ||
+        value.startsWith("/"),
+      "Image URL must be an http(s) URL or root-relative path"
+    ),
   isCover: z.boolean(),
   sortOrder: z.number().int().min(0),
 });
@@ -190,6 +201,23 @@ export async function saveSlipperAction(input: {
     slipperId = (insertedRow as { id: string }).id;
   }
 
+  const uniqueColourIds = Array.from(new Set(data.colourIds));
+  const uniqueSizes = Array.from(new Set(data.sizes));
+
+  // Pre-verify selected colours exist before mutating slipper relations.
+  if (uniqueColourIds.length > 0) {
+    const { data: existingColours, error: colourCheckError } = await supabase
+      .from("colours")
+      .select("id")
+      .in("id", uniqueColourIds);
+    if (colourCheckError) {
+      return { ok: false, error: colourCheckError.message };
+    }
+    if ((existingColours ?? []).length !== uniqueColourIds.length) {
+      return { ok: false, error: "One or more selected Colours no longer exist." };
+    }
+  }
+
   // Sync slipper_colours
   const { error: deleteColoursError } = await supabase
     .from("slipper_colours")
@@ -199,7 +227,6 @@ export async function saveSlipperAction(input: {
     return { ok: false, error: deleteColoursError.message };
   }
 
-  const uniqueColourIds = Array.from(new Set(data.colourIds));
   if (uniqueColourIds.length > 0) {
     const { error: insertColoursError } = await supabase
       .from("slipper_colours")
@@ -223,7 +250,6 @@ export async function saveSlipperAction(input: {
     return { ok: false, error: deleteSizesError.message };
   }
 
-  const uniqueSizes = Array.from(new Set(data.sizes));
   if (uniqueSizes.length > 0) {
     const { error: insertSizesError } = await supabase.from("slipper_sizes").insert(
       uniqueSizes.map((label, index) => ({
@@ -237,7 +263,7 @@ export async function saveSlipperAction(input: {
     }
   }
 
-  // Sync slipper_images
+  // Sync slipper_images (ensure at most one cover image)
   const { error: deleteImagesError } = await supabase
     .from("slipper_images")
     .delete()
@@ -247,13 +273,15 @@ export async function saveSlipperAction(input: {
   }
 
   if (data.images.length > 0) {
+    const firstCoverIdx = data.images.findIndex((image) => image.isCover);
+    const resolvedCoverIdx = firstCoverIdx >= 0 ? firstCoverIdx : 0;
     const { error: insertImagesError } = await supabase.from("slipper_images").insert(
-      data.images.map((image) => ({
+      data.images.map((image, index) => ({
         slipper_id: slipperId,
         storage_path: image.storagePath,
         url: image.url,
-        is_cover: image.isCover,
-        sort_order: image.sortOrder,
+        is_cover: index === resolvedCoverIdx,
+        sort_order: index,
       }))
     );
     if (insertImagesError) {
