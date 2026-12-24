@@ -4,7 +4,7 @@
 
 **Blocked by:** 08-whatsapp-formatter, 20-slipper-detail-page-and-configurator, 21-inquiries-api-route
 
-**Status:** ready-for-agent
+**Status:** done (commit `a8d5a48`, Manual Test Milestone verified: `bag-view.test.tsx` 5/5 & `npm run build` passed)
 
 **Files:**
 - Create: `src/components/bag/bag-view.tsx`, `src/app/bag/page.tsx`, `tests/components/bag-view.test.tsx`
