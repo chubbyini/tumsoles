@@ -4,7 +4,7 @@
 
 **Blocked by:** 01-scaffold-nextjs
 
-**Status:** ready-for-agent
+**Status:** done (commit `d0cc549`, Manual Test Milestone verified: all 12 `public/demo/*.svg` files valid 400x500 XML)
 
 **Files:**
 - Create: `public/demo/lagos-palm-1.svg`, `public/demo/lagos-palm-2.svg`, `public/demo/yaba-cross-1.svg`, `public/demo/yaba-cross-2.svg`, `public/demo/ikoyi-mule-1.svg`, `public/demo/ikoyi-mule-2.svg`, `public/demo/unilag-slide-1.svg`, `public/demo/unilag-slide-2.svg`, `public/demo/lekki-strap-1.svg`, `public/demo/lekki-strap-2.svg`, `public/demo/akoka-weave-1.svg`, `public/demo/akoka-weave-2.svg`
