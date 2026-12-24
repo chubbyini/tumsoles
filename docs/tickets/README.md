@@ -15,7 +15,7 @@ Each ticket is a self-contained vertical or foundational slice with TDD acceptan
 | 09 | [Client-Side Image Compression Utility](./09-image-compression-util.md) | 02 | done (`42a0dd2`) | `image-compression.test.ts` passes scaling & non-browser fallback |
 | 10 | [Supabase Schema, Strict Admin RLS & Storage](./10-supabase-schema-and-rls.md) | 04 | done (`db8c0c5`) | `sql-security.test.ts` confirms RLS on all tables & 4 storage policies |
 | 11 | [Supabase Seed SQL & Setup Docs](./11-supabase-seed-and-setup-docs.md) | 10 | done (`bda7e39`) | `.env.example` clean & `README.md` covers Supabase/admin/Vercel setup |
-| 12 | [Supabase Clients & Admin Route Guard](./12-supabase-clients-and-admin-guard.md) | 10 | ready-for-agent | `npm run build` passes & `/admin` redirects unauthenticated requests |
+| 12 | [Supabase Clients & Admin Route Guard](./12-supabase-clients-and-admin-guard.md) | 10 | done (`65bb4ad`) | `npm run build` passes & `/admin` redirects unauthenticated requests |
 | 13 | [Catalogue Repository & Demo Fallback](./13-catalogue-repository-and-demo-fallback.md) | 03, 05, 12 | ready-for-agent | `catalogue-repository.test.ts` passes section & slug queries in demo mode |
 | 14 | [Bag Provider, Header, Trust Strip & Footer](./14-bag-provider-header-and-trust-strip.md) | 07, 13 | ready-for-agent | `npm run build` & `390x844` header/trust/bag badge layout verified |
 | 15 | [Slipper Card & Catalogue Grid](./15-slipper-card-and-catalogue-grid.md) | 14 | ready-for-agent | `npm run build` & 2-col mobile grid with zero prices & colour chips |

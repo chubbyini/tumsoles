@@ -4,7 +4,7 @@
 
 **Blocked by:** 10-supabase-schema-and-rls
 
-**Status:** ready-for-agent
+**Status:** done (commit `65bb4ad`, Manual Test Milestone verified: `npm run build` & `supabase-auth.test.ts` 12/12 passed, `/admin` guard verified)
 
 **Files:**
 - Create: `src/lib/supabase/client.ts`, `src/lib/supabase/server.ts`, `src/lib/supabase/auth.ts`, `src/proxy.ts` (or `src/middleware.ts`)
