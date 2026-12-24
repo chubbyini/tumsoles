@@ -4,7 +4,7 @@
 
 **Blocked by:** 12-supabase-clients-and-admin-guard
 
-**Status:** ready-for-agent
+**Status:** done (commit `5014ea4`, Manual Test Milestone verified: `admin-login-shell.test.tsx` & `npm run build` passed)
 
 **Files:**
 - Create: `src/app/admin/login/page.tsx`, `src/app/admin/layout.tsx`, `src/components/admin/admin-shell.tsx`
