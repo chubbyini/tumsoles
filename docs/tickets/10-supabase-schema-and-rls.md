@@ -4,7 +4,7 @@
 
 **Blocked by:** 04-domain-types
 
-**Status:** ready-for-agent
+**Status:** done (commit `db8c0c5`, Manual Test Milestone verified: `sql-security.test.ts` 12/12 passed, 8 tables RLS + 4 storage policies verified)
 
 **Files:**
 - Create: `supabase/migrations/20261223000001_initial_schema.sql`, `tests/lib/sql-security.test.ts`
