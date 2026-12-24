@@ -12,6 +12,7 @@ export interface SectionPageViewProps {
   slippers: Slipper[];
   colours: Colour[];
   activeColourId?: string;
+  directWhatsAppHref?: string | null;
 }
 
 const SECTION_COPY: Record<
@@ -66,6 +67,7 @@ export function SectionPageView({
   slippers,
   colours,
   activeColourId,
+  directWhatsAppHref,
 }: SectionPageViewProps) {
   const copy = SECTION_COPY[section];
 
@@ -112,10 +114,17 @@ export function SectionPageView({
             <span className="font-medium text-[#1F1915]">
               {slippers.length} {slippers.length === 1 ? "Slipper" : "Slippers"}
             </span>
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#1E6B47]">
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              <span>Direct WhatsApp Inquiry</span>
-            </span>
+            {directWhatsAppHref && (
+              <a
+                href={directWhatsAppHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#1E6B47]/35 bg-[#FAF7F2] px-4 py-2 text-xs font-medium text-[#1E6B47] transition-colors hover:bg-[#1E6B47] hover:text-[#FAF7F2] sm:text-sm"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>Direct WhatsApp Inquiry</span>
+              </a>
+            )}
           </div>
         </div>
       </section>

@@ -4,11 +4,13 @@ import type { Colour, Slipper } from "@/domain/types";
 
 const mockGetPublicCatalogue = vi.fn();
 const mockGetAllColours = vi.fn();
+const mockGetStoreSettings = vi.fn();
 
 vi.mock("@/lib/catalogue-repository", () => ({
   getPublicCatalogue: (section?: "male" | "female") =>
     mockGetPublicCatalogue(section),
   getAllColours: () => mockGetAllColours(),
+  getStoreSettings: () => mockGetStoreSettings(),
 }));
 
 vi.mock("next/image", () => ({
@@ -85,6 +87,12 @@ const TEST_SLIPPERS: Slipper[] = [
 describe("Male Section Page (/male)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockGetStoreSettings.mockResolvedValue({
+      brandName: "Tumssoles",
+      whatsappNumber: "2348000000000",
+      campusTrustLine: "Handcrafted leather footwear",
+      whatsappGreeting: "Hello Tumssoles!",
+    });
     mockGetPublicCatalogue.mockImplementation(
       async (section?: "male" | "female") =>
         TEST_SLIPPERS.filter(
@@ -124,6 +132,9 @@ describe("Male Section Page (/male)", () => {
 
     expect(screen.getByText("Lagos Palm")).toBeInTheDocument();
     expect(screen.getByText("UNILAG Slide")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /direct whatsapp inquiry/i }).getAttribute("href")
+    ).toMatch(/^https:\/\/wa\.me\/2348000000000\?text=/);
     expect(screen.queryByText("Moremi Mule")).not.toBeInTheDocument();
 
     expect(container.textContent).not.toMatch(/[₦$€£]|NGN/i);
@@ -147,6 +158,12 @@ describe("Male Section Page (/male)", () => {
 describe("Female Section Page (/female)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockGetStoreSettings.mockResolvedValue({
+      brandName: "Tumssoles",
+      whatsappNumber: "2348000000000",
+      campusTrustLine: "Handcrafted leather footwear",
+      whatsappGreeting: "Hello Tumssoles!",
+    });
     mockGetPublicCatalogue.mockImplementation(
       async (section?: "male" | "female") =>
         TEST_SLIPPERS.filter(

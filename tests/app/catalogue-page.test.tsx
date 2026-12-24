@@ -4,10 +4,12 @@ import type { Colour, Slipper } from "@/domain/types";
 
 const mockGetPublicCatalogue = vi.fn();
 const mockGetAllColours = vi.fn();
+const mockGetStoreSettings = vi.fn();
 
 vi.mock("@/lib/catalogue-repository", () => ({
   getPublicCatalogue: () => mockGetPublicCatalogue(),
   getAllColours: () => mockGetAllColours(),
+  getStoreSettings: () => mockGetStoreSettings(),
 }));
 
 vi.mock("next/image", () => ({
@@ -70,6 +72,12 @@ describe("Full Catalogue Page (/catalogue)", () => {
     vi.clearAllMocks();
     mockGetPublicCatalogue.mockResolvedValue(TEST_SLIPPERS);
     mockGetAllColours.mockResolvedValue(TEST_COLOURS);
+    mockGetStoreSettings.mockResolvedValue({
+      brandName: "Tumssoles",
+      whatsappNumber: "2348000000000",
+      campusTrustLine: "Handcrafted leather footwear",
+      whatsappGreeting: "Hello Tumssoles!",
+    });
   });
 
   it("renders all Slippers (featured and non-featured) with All/Male/Female tabs and zero prices", async () => {
@@ -83,6 +91,9 @@ describe("Full Catalogue Page (/catalogue)", () => {
       /all slippers/i
     );
     expect(screen.getByRole("button", { name: /^all$/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /direct whatsapp inquiry/i }).getAttribute("href")
+    ).toMatch(/^https:\/\/wa\.me\/2348000000000\?text=/);
     expect(screen.getByText("Lagos Palm")).toBeInTheDocument();
     expect(screen.getByText("Lekki Strap")).toBeInTheDocument();
 

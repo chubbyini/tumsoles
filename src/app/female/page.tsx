@@ -4,7 +4,12 @@ import {
   SectionPageView,
   type SectionSearchParams,
 } from "@/components/storefront/section-page-view";
-import { getAllColours, getPublicCatalogue } from "@/lib/catalogue-repository";
+import { buildDirectWhatsAppUrl } from "@/domain/whatsapp";
+import {
+  getAllColours,
+  getPublicCatalogue,
+  getStoreSettings,
+} from "@/lib/catalogue-repository";
 
 export const metadata: Metadata = {
   title: "Female Slippers — Tumssoles",
@@ -27,13 +32,20 @@ interface FemalePageProps {
  * Dedicated shareable `/female` storefront Section route displaying Female + Unisex Slippers.
  */
 export default async function FemalePage({ searchParams }: FemalePageProps) {
-  const [resolvedSearchParams, slippers, colours] = await Promise.all([
-    searchParams,
-    getPublicCatalogue("female"),
-    getAllColours(),
-  ]);
+  const [resolvedSearchParams, slippers, colours, settings] = await Promise.all(
+    [
+      searchParams,
+      getPublicCatalogue("female"),
+      getAllColours(),
+      getStoreSettings(),
+    ]
+  );
 
   const activeColourId = resolveActiveColourId(resolvedSearchParams.colour);
+  const directWhatsAppHref = buildDirectWhatsAppUrl(
+    settings,
+    "I'd like to inquire about Female Slippers from your catalogue."
+  );
 
   return (
     <SectionPageView
@@ -41,6 +53,7 @@ export default async function FemalePage({ searchParams }: FemalePageProps) {
       slippers={slippers}
       colours={colours}
       activeColourId={activeColourId}
+      directWhatsAppHref={directWhatsAppHref}
     />
   );
 }

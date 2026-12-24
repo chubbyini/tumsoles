@@ -6,7 +6,12 @@ import {
   resolveActiveColourId,
   type SectionSearchParams,
 } from "@/components/storefront/section-page-view";
-import { getAllColours, getPublicCatalogue } from "@/lib/catalogue-repository";
+import { buildDirectWhatsAppUrl } from "@/domain/whatsapp";
+import {
+  getAllColours,
+  getPublicCatalogue,
+  getStoreSettings,
+} from "@/lib/catalogue-repository";
 
 export const metadata: Metadata = {
   title: "All Slippers — Tumssoles",
@@ -32,13 +37,17 @@ interface CataloguePageProps {
 export default async function CataloguePage({
   searchParams,
 }: CataloguePageProps) {
-  const [resolvedSearchParams, slippers, colours] = await Promise.all([
-    searchParams,
-    getPublicCatalogue(),
-    getAllColours(),
-  ]);
+  const [resolvedSearchParams, slippers, colours, settings] = await Promise.all(
+    [
+      searchParams,
+      getPublicCatalogue(),
+      getAllColours(),
+      getStoreSettings(),
+    ]
+  );
 
   const activeColourId = resolveActiveColourId(resolvedSearchParams.colour);
+  const directWhatsAppHref = buildDirectWhatsAppUrl(settings);
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-7 px-4 py-6 sm:gap-10 sm:px-6 sm:py-10">
@@ -84,10 +93,17 @@ export default async function CataloguePage({
             <span className="font-medium text-[#1F1915]">
               {slippers.length} {slippers.length === 1 ? "Slipper" : "Slippers"}
             </span>
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#1E6B47]">
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              <span>Direct WhatsApp Inquiry</span>
-            </span>
+            {directWhatsAppHref && (
+              <a
+                href={directWhatsAppHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#1E6B47]/35 bg-[#FAF7F2] px-4 py-2 text-xs font-medium text-[#1E6B47] transition-colors hover:bg-[#1E6B47] hover:text-[#FAF7F2] sm:text-sm"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>Direct WhatsApp Inquiry</span>
+              </a>
+            )}
           </div>
         </div>
       </section>
