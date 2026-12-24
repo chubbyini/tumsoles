@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done (commit `5385b14`, Manual Test Milestone verified: `npm run build`, `tsc --noEmit`, `npm run lint` pass; `next start -p 3101` HTTP 200 OK)
 
 **Files:**
 - Create: `package.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`, `postcss.config.mjs`, `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css`

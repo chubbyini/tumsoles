@@ -4,7 +4,7 @@
 
 **Blocked by:** 01-scaffold-nextjs
 
-**Status:** ready-for-agent
+**Status:** done (commit `e560555`, Manual Test Milestone verified: `npx vitest run tests/smoke.test.ts` 2/2 passed; `#FAF7F2` & font variables verified)
 
 **Files:**
 - Create: `vitest.config.ts`, `tests/setup.ts`, `src/lib/theme.ts`, `tests/smoke.test.ts`
