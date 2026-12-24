@@ -4,7 +4,7 @@
 
 **Blocked by:** 10-supabase-schema-and-rls
 
-**Status:** ready-for-agent
+**Status:** done (commit `bda7e39`, Manual Test Milestone verified: `.env.example` secret-free, `seed.sql` & `README.md` complete)
 
 **Files:**
 - Create: `supabase/seed.sql`, `.env.example`, `README.md`
