@@ -4,7 +4,7 @@
 
 **Blocked by:** 18-photo-gallery-and-share-button, 19-couple-set-picker
 
-**Status:** ready-for-agent
+**Status:** done (commit `6b6393d`, Manual Test Milestone verified: `slipper-configurator.test.tsx` & `npm run build` passed)
 
 **Files:**
 - Create: `src/components/storefront/slipper-configurator.tsx`, `src/app/slipper/[slug]/page.tsx`, `tests/components/slipper-configurator.test.tsx`
