@@ -4,7 +4,7 @@
 
 **Blocked by:** 06-validation-and-phone-normalizer, 13-catalogue-repository-and-demo-fallback
 
-**Status:** ready-for-agent
+**Status:** done (commit `ac40317`, Manual Test Milestone verified: `inquiries.test.ts` 7/7 passed, `npm run build` passed)
 
 **Files:**
 - Create: `src/app/api/inquiries/route.ts`, `tests/api/inquiries.test.ts`
