@@ -16,7 +16,7 @@ insert into public.store_settings (
 values (
   1,
   'Tumssoles',
-  '2348000000000',
+  '2349158412474',
   'Handcrafted leather footwear',
   'Hello Tumssoles!'
 )

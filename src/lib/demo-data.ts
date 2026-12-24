@@ -2,7 +2,7 @@ import type { Colour, Slipper, StoreSettings } from "@/domain/types";
 
 export const DEMO_STORE_SETTINGS: StoreSettings = {
   brandName: "Tumssoles",
-  whatsappNumber: "2348000000000",
+  whatsappNumber: "2349158412474",
   campusTrustLine: "Handcrafted leather footwear",
   whatsappGreeting: "Hello Tumssoles!",
 };

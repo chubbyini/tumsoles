@@ -159,7 +159,7 @@ describe("catalogue-repository (demo fallback)", () => {
 
     expect(settings).toEqual({
       brandName: "Tumssoles",
-      whatsappNumber: "2348000000000",
+      whatsappNumber: "2349158412474",
       campusTrustLine: "Handcrafted leather footwear",
       whatsappGreeting: "Hello Tumssoles!",
     });
