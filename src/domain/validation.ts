@@ -128,13 +128,17 @@ const coupleSetBagItemSchema: z.ZodType<CoupleSetBagItem> = z.strictObject({
 });
 
 /**
+ * Strict validation schema for a Single Item or Couple Set Bag entry.
+ * Rejects unexpected fields such as prices or currency metadata.
+ */
+export const bagItemSchema = z.union([singleBagItemSchema, coupleSetBagItemSchema]);
+
+/**
  * Strict validation schema for WhatsApp Inquiry submission payloads.
  */
 export const inquiryInputSchema = z.strictObject({
   customerName: z.string().trim().min(1, "Your name is required"),
-  items: z
-    .array(z.union([singleBagItemSchema, coupleSetBagItemSchema]))
-    .min(1, "Bag must contain at least one item"),
+  items: z.array(bagItemSchema).min(1, "Bag must contain at least one item"),
   messageText: z.string().trim().min(1, "Inquiry message is required"),
 });
 
