@@ -29,7 +29,7 @@ Each ticket is a self-contained vertical or foundational slice with TDD acceptan
 | 23 | [Admin Login & Mobile CMS Shell](./23-admin-login-and-shell.md) | 12 | done (`5014ea4`) | `/admin/login` at `390x844` clean, no public signup, setup notice shown |
 | 24 | [Admin Server Actions (Auth & Zod Guarded)](./24-admin-server-actions.md) | 06, 12 | done (`42f36c3`) | `tsc --noEmit` & audit confirms `getCurrentAdmin()` on every mutation |
 | 25 | [Admin Slipper Inventory Dashboard](./25-admin-inventory-dashboard.md) | 23, 24 | done (`f5bc800`) | `npm run build` & mobile search/filter/availability toggle verified |
-| 26 | [Admin Multi-Image Uploader](./26-admin-multi-image-uploader.md) | 05, 09, 23 | ready-for-agent | `multi-image-uploader.test.tsx` passes reorder, cover & delete promotion |
+| 26 | [Admin Multi-Image Uploader](./26-admin-multi-image-uploader.md) | 05, 09, 23 | done (`8546281`) | `multi-image-uploader.test.tsx` passes reorder, cover & delete promotion |
 | 27 | [Admin Slipper Create & Edit Editor](./27-admin-slipper-editor.md) | 24, 26 | ready-for-agent | `npm run build` & auto-slug, EU 37–46 + custom sizes, inline colour modal |
 | 28 | [Admin Colours, Settings & Inquiries Pages](./28-admin-colours-settings-inquiries.md) | 23, 24 | ready-for-agent | `npm run build`, live `wa.me` preview & mobile cards verified |
 | 29 | [Error, Loading, 404 & A11y Polish](./29-error-loading-and-a11y-polish.md) | 16, 17, 20, 22, 28 | ready-for-agent | `npm run lint` & `tsc --noEmit` clean; `/slipper/missing` 404 verified |

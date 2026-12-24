@@ -4,7 +4,7 @@
 
 **Blocked by:** 05-couple-set-matcher, 09-image-compression-util, 23-admin-login-and-shell
 
-**Status:** ready-for-agent
+**Status:** done (commit `8546281`, Manual Test Milestone verified: `multi-image-uploader.test.tsx` 7/7 & `npm run build` passed)
 
 **Files:**
 - Create: `src/components/admin/multi-image-uploader.tsx`, `tests/components/multi-image-uploader.test.tsx`
