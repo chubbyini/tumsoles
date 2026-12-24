@@ -70,7 +70,7 @@ const TEST_SLIPPERS: Slipper[] = [
 const TEST_SETTINGS: StoreSettings = {
   brandName: "Tumssoles",
   whatsappNumber: "2348000000000",
-  campusTrustLine: "Handcrafted in Lagos • UNILAG Campus & Hostel Delivery",
+  campusTrustLine: "Handcrafted in Lagos • Made to Order",
   whatsappGreeting: "Hello Tumssoles!",
 };
 
@@ -128,8 +128,11 @@ describe("Storefront Home Page (/)", () => {
     expect(screen.getByText("Akoka Slide")).toBeInTheDocument();
     expect(screen.getByText("Moremi Mule")).toBeInTheDocument();
 
-    // Strictly zero prices or currency symbols
+    // Strictly zero prices or currency symbols, and no overt student/campus copy
     expect(container.textContent).not.toMatch(/[₦$€£]|NGN/i);
+    expect(container.textContent).not.toMatch(
+      /UNILAG|campus|hostel|lecture|link-up/i
+    );
   });
 
   it("passes optional ?colour= searchParam to CatalogueGrid for pre-selection", async () => {

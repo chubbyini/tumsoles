@@ -177,7 +177,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
             htmlFor="store-campus-trust-line"
             className="block text-xs font-medium text-[#6B5B50]"
           >
-            Campus Trust Line
+            Store Tagline
           </label>
           <input
             id="store-campus-trust-line"
@@ -185,7 +185,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
             required
             value={campusTrustLine}
             onChange={(event) => setCampusTrustLine(event.target.value)}
-            placeholder="Handcrafted leather slides for Lagos campus walks"
+            placeholder="Handcrafted in Lagos • Made to Order"
             className="mt-1.5 w-full rounded-xl border border-[#E5DDD2] bg-white px-3.5 py-2.5 text-sm text-[#1F1915] focus:border-[#8C5A3C] focus:outline-none"
           />
         </div>

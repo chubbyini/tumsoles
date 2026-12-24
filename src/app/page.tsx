@@ -15,8 +15,7 @@ interface HomePageProps {
 
 /**
  * Storefront Home Page (`/`) — warm minimalist Lagos luxury editorial layout
- * for UNILAG campus shoppers with Male/Female quick jumps, Couple Set
- * spotlight, and the interactive Slipper catalogue.
+ * with Male/Female quick jumps, Couple Set spotlight, and the interactive Slipper catalogue.
  */
 export default async function HomePage({ searchParams }: HomePageProps) {
   const [resolvedSearchParams, slippers, colours, settings] = await Promise.all(
@@ -51,12 +50,12 @@ export default async function HomePage({ searchParams }: HomePageProps) {
           </p>
 
           <h1 className="font-display text-4xl font-semibold leading-[1.08] tracking-tight text-[#1F1915] sm:text-5xl">
-            Handcrafted Lagos leather, made for campus walks.
+            Handcrafted Lagos leather, made for everyday ease.
           </h1>
 
           <p className="max-w-xl text-sm leading-relaxed text-[#6B5B50] sm:text-base">
-            Explore clean silhouettes built for UNILAG lectures, hostel runs,
-            and weekend link-ups. Pick your Slipper, match a Couple Set, and{" "}
+            Clean, enduring silhouettes sculpted for effortless daily wear.
+            Pick your Slipper, pair a Couple Set, and{" "}
             <span className="font-medium text-[#1F1915]">
               Confirm price &amp; pay directly on WhatsApp
             </span>

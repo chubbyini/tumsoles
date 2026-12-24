@@ -160,7 +160,7 @@ describe("SettingsForm", () => {
       data: {
         brandName: "Tumssoles Lagos",
         whatsappNumber: "2348098765432",
-        campusTrustLine: "Handcrafted in Lagos for campus walks",
+        campusTrustLine: "Handcrafted in Lagos • Made to Order",
         whatsappGreeting: "Hi Tumssoles, I want to inquire about:",
       },
     });
@@ -173,8 +173,8 @@ describe("SettingsForm", () => {
     fireEvent.change(screen.getByLabelText(/whatsapp number/i), {
       target: { value: "08098765432" },
     });
-    fireEvent.change(screen.getByLabelText(/campus trust line/i), {
-      target: { value: "Handcrafted in Lagos for campus walks" },
+    fireEvent.change(screen.getByLabelText(/store tagline/i), {
+      target: { value: "Handcrafted in Lagos • Made to Order" },
     });
     fireEvent.change(screen.getByLabelText(/whatsapp greeting/i), {
       target: { value: "Hi Tumssoles, I want to inquire about:" },
@@ -186,7 +186,7 @@ describe("SettingsForm", () => {
       expect(mockUpdateStoreSettings).toHaveBeenCalledWith({
         brandName: "Tumssoles Lagos",
         whatsappNumber: "08098765432",
-        campusTrustLine: "Handcrafted in Lagos for campus walks",
+        campusTrustLine: "Handcrafted in Lagos • Made to Order",
         whatsappGreeting: "Hi Tumssoles, I want to inquire about:",
       });
     });

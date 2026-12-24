@@ -22,7 +22,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Tumssoles — Warm Minimalist Lagos Footwear",
   description:
-    "Warm minimalist Lagos footwear catalogue for UNILAG campus shoppers.",
+    "Warm minimalist leather footwear handcrafted in Lagos. Browse Male, Female, and Couple Set silhouettes and inquire directly on WhatsApp.",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

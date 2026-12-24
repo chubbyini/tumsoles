@@ -9,11 +9,11 @@ import { getAllColours, getPublicCatalogue } from "@/lib/catalogue-repository";
 export const metadata: Metadata = {
   title: "Female Slippers — Tumssoles",
   description:
-    "Explore handcrafted Female and Unisex leather Slippers from Tumssoles for UNILAG campus walks. Confirm price directly via WhatsApp Inquiry.",
+    "Explore handcrafted Female and Unisex leather Slippers from Tumssoles. Confirm price directly via WhatsApp Inquiry.",
   openGraph: {
     title: "Female Slippers — Tumssoles",
     description:
-      "Handcrafted Lagos leather mules, strappy flats, and Unisex Slippers for UNILAG campus walks.",
+      "Handcrafted Lagos leather mules, strappy flats, and Unisex Slippers.",
     type: "website",
     url: "/female",
   },

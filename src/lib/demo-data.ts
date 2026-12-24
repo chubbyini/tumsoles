@@ -3,7 +3,7 @@ import type { Colour, Slipper, StoreSettings } from "@/domain/types";
 export const DEMO_STORE_SETTINGS: StoreSettings = {
   brandName: "Tumssoles",
   whatsappNumber: "2348000000000",
-  campusTrustLine: "Handcrafted in Lagos • UNILAG Campus & Hostel Delivery",
+  campusTrustLine: "Handcrafted in Lagos • Made to Order",
   whatsappGreeting: "Hello Tumssoles!",
 };
 
@@ -71,7 +71,7 @@ export const DEMO_SLIPPERS: Slipper[] = [
     slug: "lagos-palm",
     section: "male",
     description:
-      "Handcrafted wide-strap leather palm with a contoured footbed built for everyday Lagos wear and long campus walks.",
+      "Handcrafted wide-strap leather palm with a contoured footbed built for effortless everyday wear.",
     highlights: [
       "Full-grain vegetable-tanned leather upper",
       "Cushioned suede-lined footbed",
@@ -90,7 +90,7 @@ export const DEMO_SLIPPERS: Slipper[] = [
     slug: "yaba-cross",
     section: "female",
     description:
-      "Minimalist criss-cross leather slide sculpted for warm days between faculty lectures and evening outings.",
+      "Minimalist criss-cross leather slide sculpted for warm days and understated evening outings.",
     highlights: [
       "Soft rolled leather cross straps",
       "Breathable padded insole",
@@ -109,7 +109,7 @@ export const DEMO_SLIPPERS: Slipper[] = [
     slug: "ikoyi-mule",
     section: "male",
     description:
-      "Clean closed-toe suede and full-grain leather mule designed for effortless smart-casual campus dressing.",
+      "Clean closed-toe suede and full-grain leather mule designed for refined everyday dressing.",
     highlights: [
       "Structured hand-stitched upper",
       "Soft interior leather lining",
@@ -124,11 +124,11 @@ export const DEMO_SLIPPERS: Slipper[] = [
   },
   {
     id: "demo-slipper-unilag-slide",
-    name: "UNILAG Slide",
+    name: "Marina Slide",
     slug: "unilag-slide",
     section: "unisex",
     description:
-      "Lightweight contoured slip-on slide made for hostel runs, library sprints, and easy Couple Set pairing.",
+      "Lightweight contoured slip-on slide made for effortless daily wear and easy Couple Set pairing.",
     highlights: [
       "Single-band quick slip-on fit",
       "Water-resistant leather finish",

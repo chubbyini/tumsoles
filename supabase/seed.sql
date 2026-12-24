@@ -17,7 +17,7 @@ values (
   1,
   'Tumssoles',
   '2348000000000',
-  'Handcrafted in Lagos • UNILAG Campus & Hostel Delivery',
+  'Handcrafted in Lagos • Made to Order',
   'Hello Tumssoles!'
 )
 on conflict (id) do nothing;
@@ -55,7 +55,7 @@ values
     'Lagos Palm',
     'lagos-palm',
     'male',
-    'Handcrafted wide-strap leather palm with a contoured footbed built for everyday Lagos wear and long campus walks.',
+    'Handcrafted wide-strap leather palm with a contoured footbed built for effortless everyday wear.',
     array[
       'Full-grain vegetable-tanned leather upper',
       'Cushioned suede-lined footbed',
@@ -69,7 +69,7 @@ values
     'Yaba Cross',
     'yaba-cross',
     'female',
-    'Minimalist criss-cross leather slide sculpted for warm days between faculty lectures and evening outings.',
+    'Minimalist criss-cross leather slide sculpted for warm days and understated evening outings.',
     array[
       'Soft rolled leather cross straps',
       'Breathable padded insole',
@@ -83,7 +83,7 @@ values
     'Ikoyi Mule',
     'ikoyi-mule',
     'male',
-    'Clean closed-toe suede and full-grain leather mule designed for effortless smart-casual campus dressing.',
+    'Clean closed-toe suede and full-grain leather mule designed for refined everyday dressing.',
     array[
       'Structured hand-stitched upper',
       'Soft interior leather lining',
@@ -94,10 +94,10 @@ values
     3
   ),
   (
-    'UNILAG Slide',
+    'Marina Slide',
     'unilag-slide',
     'unisex',
-    'Lightweight contoured slip-on slide made for hostel runs, library sprints, and easy Couple Set pairing.',
+    'Lightweight contoured slip-on slide made for effortless daily wear and easy Couple Set pairing.',
     array[
       'Single-band quick slip-on fit',
       'Water-resistant leather finish',
