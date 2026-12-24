@@ -4,7 +4,7 @@
 
 **Blocked by:** 16-storefront-home-page, 17-male-and-female-section-pages, 20-slipper-detail-page-and-configurator, 22-bag-page-and-whatsapp-checkout, 28-admin-colours-settings-inquiries
 
-**Status:** ready-for-agent
+**Status:** done (commit `6d0feaf`, Manual Test Milestone verified: `npm run lint`, `tsc --noEmit`, 192/192 tests & `/slipper/non-existent` 404 verified)
 
 **Files:**
 - Create: `src/app/not-found.tsx`, `src/app/error.tsx`, `src/app/loading.tsx`, `src/app/slipper/[slug]/not-found.tsx`
