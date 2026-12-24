@@ -4,7 +4,7 @@
 
 **Blocked by:** 15-slipper-card-and-catalogue-grid
 
-**Status:** ready-for-agent
+**Status:** done (commit `b07e465`, Manual Test Milestone verified: `home-page.test.tsx` & `npm run build` passed, zero prices)
 
 **Files:**
 - Modify: `src/app/page.tsx`

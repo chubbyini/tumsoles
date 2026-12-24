@@ -19,7 +19,7 @@ Each ticket is a self-contained vertical or foundational slice with TDD acceptan
 | 13 | [Catalogue Repository & Demo Fallback](./13-catalogue-repository-and-demo-fallback.md) | 03, 05, 12 | done (`151df64`) | `catalogue-repository.test.ts` passes section & slug queries in demo mode |
 | 14 | [Bag Provider, Header, Trust Strip & Footer](./14-bag-provider-header-and-trust-strip.md) | 07, 13 | done (`9813637`) | `npm run build` & `390x844` header/trust/bag badge layout verified |
 | 15 | [Slipper Card & Catalogue Grid](./15-slipper-card-and-catalogue-grid.md) | 14 | done (`f75b758`) | `npm run build` & 2-col mobile grid with zero prices & colour chips |
-| 16 | [Storefront Home Page](./16-storefront-home-page.md) | 15 | ready-for-agent | `http://localhost:3000` at `390x844` shows hero, sections & Couple Set CTA |
+| 16 | [Storefront Home Page](./16-storefront-home-page.md) | 15 | done (`b07e465`) | `http://localhost:3000` at `390x844` shows hero, sections & Couple Set CTA |
 | 17 | [Male & Female Section Pages](./17-male-and-female-section-pages.md) | 15 | ready-for-agent | `/male` & `/female` filter Unisex + `?colour=` cleanly |
 | 18 | [Swipeable Photo Gallery & Share Button](./18-photo-gallery-and-share-button.md) | 14 | ready-for-agent | Gallery scroll-snap, lightbox zoom & Share fallback compile cleanly |
 | 19 | [Couple Set Partner Picker](./19-couple-set-picker.md) | 05, 14 | ready-for-agent | Partner 2 surfaces matching-colour opposite-section styles + fallback |
