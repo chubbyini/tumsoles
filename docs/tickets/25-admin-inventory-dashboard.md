@@ -4,7 +4,7 @@
 
 **Blocked by:** 23-admin-login-and-shell, 24-admin-server-actions
 
-**Status:** ready-for-agent
+**Status:** done (commit `f5bc800`, Manual Test Milestone verified: `slipper-inventory-list.test.tsx` & `npm run build` passed)
 
 **Files:**
 - Create: `src/app/admin/page.tsx`, `src/components/admin/slipper-inventory-list.tsx`
