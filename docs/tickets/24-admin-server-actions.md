@@ -4,7 +4,7 @@
 
 **Blocked by:** 06-validation-and-phone-normalizer, 12-supabase-clients-and-admin-guard
 
-**Status:** ready-for-agent
+**Status:** done (commit `42f36c3`, Manual Test Milestone verified: `admin-actions.test.ts` 13/13 & `tsc --noEmit` passed)
 
 **Files:**
 - Create: `src/app/admin/actions.ts`

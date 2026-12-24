@@ -27,7 +27,7 @@ Each ticket is a self-contained vertical or foundational slice with TDD acceptan
 | 21 | [Inquiries API Route](./21-inquiries-api-route.md) | 06, 13 | done (`ac40317`) | `inquiries.test.ts` passes 200/201 valid & 400 invalid payloads |
 | 22 | [Bag Page & Name-Only WhatsApp Checkout](./22-bag-page-and-whatsapp-checkout.md) | 08, 20, 21 | done (`a8d5a48`) | `bag-view.test.tsx` passes Name check, `wa.me` URL & non-blocking log |
 | 23 | [Admin Login & Mobile CMS Shell](./23-admin-login-and-shell.md) | 12 | done (`5014ea4`) | `/admin/login` at `390x844` clean, no public signup, setup notice shown |
-| 24 | [Admin Server Actions (Auth & Zod Guarded)](./24-admin-server-actions.md) | 06, 12 | ready-for-agent | `tsc --noEmit` & audit confirms `getCurrentAdmin()` on every mutation |
+| 24 | [Admin Server Actions (Auth & Zod Guarded)](./24-admin-server-actions.md) | 06, 12 | done (`42f36c3`) | `tsc --noEmit` & audit confirms `getCurrentAdmin()` on every mutation |
 | 25 | [Admin Slipper Inventory Dashboard](./25-admin-inventory-dashboard.md) | 23, 24 | ready-for-agent | `npm run build` & mobile search/filter/availability toggle verified |
 | 26 | [Admin Multi-Image Uploader](./26-admin-multi-image-uploader.md) | 05, 09, 23 | ready-for-agent | `multi-image-uploader.test.tsx` passes reorder, cover & delete promotion |
 | 27 | [Admin Slipper Create & Edit Editor](./27-admin-slipper-editor.md) | 24, 26 | ready-for-agent | `npm run build` & auto-slug, EU 37–46 + custom sizes, inline colour modal |
