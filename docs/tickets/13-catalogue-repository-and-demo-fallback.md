@@ -4,7 +4,7 @@
 
 **Blocked by:** 03-demo-footwear-assets, 05-couple-set-matcher, 12-supabase-clients-and-admin-guard
 
-**Status:** ready-for-agent
+**Status:** done (commit `151df64`, Manual Test Milestone verified: `catalogue-repository.test.ts` 11/11 passed, 94/94 total tests)
 
 **Files:**
 - Create: `src/lib/demo-data.ts`, `src/lib/catalogue-repository.ts`, `tests/lib/catalogue-repository.test.ts`
