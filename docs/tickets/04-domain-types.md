@@ -4,7 +4,7 @@
 
 **Blocked by:** 02-vitest-and-theme-tokens
 
-**Status:** ready-for-agent
+**Status:** done (commit `bc2e8cb`, Manual Test Milestone verified: `npx tsc --noEmit` 0 errors, zero price fields confirmed)
 
 **Files:**
 - Create: `src/domain/types.ts`
